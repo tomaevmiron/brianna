@@ -69,7 +69,7 @@
   window.addEventListener('keydown', e => { if (e.key === 'Escape' && menuOpen) setMenu(false); });
 
   /* ---------- Medidas cacheadas (nunca se leen en el scroll) ---------- */
-  const hero = $('.hero');
+  const hero = $('.hero, .dhero');
   const slats = $$('.slat');
   const speeds = [0.15, 0.06, 0.21, 0.1, 0.18, 0.04, 0.12];
   const steps = $('#steps');
@@ -78,7 +78,7 @@
   const fab = $('#fab');
   const contact = $('#contacto');
   const navLinks = $$('.nav a');
-  const sections = navLinks.map(a => $(a.getAttribute('href')));
+  const sections = navLinks.map(a => (a.getAttribute('href')[0] === '#' ? $(a.getAttribute('href')) : null));
   const pars = reduce ? [] : $$('[data-par]');
   const m = { vh: 0, heroH: 0, desk: false, stepAt: [], secs: [], par: [] };
   const docTop = el => el.getBoundingClientRect().top + window.scrollY;
@@ -100,7 +100,7 @@
       const box = el.parentNode;
       return { el, top: docTop(box), h: box.offsetHeight, k: Number(el.dataset.par) || 0.1 };
     });
-    m.secs =sections.map(s => (s ? { top: docTop(s), bottom: docTop(s) + s.offsetHeight } : null));
+    m.secs = sections.map(s => (s ? { top: docTop(s), bottom: docTop(s) + s.offsetHeight } : null));
   }
 
   /* ---------- Bucle de scroll ---------- */
@@ -193,130 +193,114 @@
   measure();
   frame();
 
-  /* ---------- Servicios (acordeón) ---------- */
-  $$('.svc__head').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const item = btn.closest('.svc');
-      const willOpen = !item.classList.contains('is-open');
-      $$('.svc.is-open').forEach(o => {
-        if (o === item) return;
-        o.classList.remove('is-open');
-        $('.svc__head', o).setAttribute('aria-expanded', 'false');
-      });
-      item.classList.toggle('is-open', willOpen);
-      btn.setAttribute('aria-expanded', String(willOpen));
-      // si al cerrarse el de arriba el título se sale de la pantalla, lo recolocamos
-      if (willOpen) {
-        setTimeout(() => {
-          const top = btn.getBoundingClientRect().top;
-          if (top < hdr.offsetHeight) {
-            window.scrollTo({ top: window.scrollY + top - hdr.offsetHeight - 12, behavior: reduce ? 'auto' : 'smooth' });
-          }
-        }, 680);
-      }
-    });
+  /* ---------- Plaquita → departamento ----------
+     La foto que se toca pasa a llamarse igual que la de la página de destino:
+     el navegador la hace crecer hasta su sitio. Si no lo admite, enlace normal. */
+  const ownFig = $('.dhero__media');
+  let moved = null;
+  $$('[data-vt]').forEach(a => a.addEventListener('click', () => {
+    if (ownFig) ownFig.style.viewTransitionName = 'none';
+    moved = $('.plate__media, .other__media', a);
+    moved.style.viewTransitionName = 'dep';
+  }));
+  window.addEventListener('pageshow', e => {
+    if (!e.persisted) return;
+    if (ownFig) ownFig.style.viewTransitionName = '';
+    if (moved && ownFig) moved.style.viewTransitionName = '';
+    moved = null;
+    setMenu(false);
   });
 
-  /* ---------- Antes / después ---------- */
-  const cmp = $('#compare');
-  if (cmp) {
-    const knob = $('.compare__knob', cmp);
-    let p = 50;
+  /* ---------- Antes / después difuminado ----------
+     Sigue al cursor o al dedo con un poco de inercia. El recorrido pasa
+     de los bordes para poder ver cada foto entera. */
+  const fuseIO = hasIO ? new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { fuseIO.unobserve(e.target); e.target._intro(); }
+  }), { threshold: 0.45 }) : null;
+
+  $$('.fuse').forEach((el, n) => {
+    let cur = 50;
+    let aim = 50;
     let raf = 0;
-    let rect = null;
+    let prev = 0;
     let mode = 0; // 0 nada · 1 decidiendo (táctil) · 2 arrastrando
     let sx = 0;
     let sy = 0;
     let used = false;
-    let introRaf = 0;
 
-    const paint = () => {
-      raf = 0;
-      cmp.style.setProperty('--p', p.toFixed(2));
-      knob.setAttribute('aria-valuenow', String(Math.round(p)));
-      knob.setAttribute('aria-valuetext', Math.round(p) + ' % antes');
+    const show = v => {
+      el.style.setProperty('--x', v.toFixed(2) + '%');
+      const a = Math.round(clamp(v, 0, 100));
+      el.setAttribute('aria-valuenow', String(a));
+      el.setAttribute('aria-valuetext', 'Antes ' + a + ' %, después ' + (100 - a) + ' %');
+      el.classList.toggle('hide-a', v < 16);
+      el.classList.toggle('hide-d', v > 84);
     };
-    const set = v => { p = clamp(v, 0, 100); if (!raf) raf = requestAnimationFrame(paint); };
-    const fromX = x => ((x - rect.left) / rect.width) * 100;
-    const markUsed = () => { if (!used) { used = true; cmp.classList.add('was-used'); } };
-    const stopIntro = () => { if (introRaf) { cancelAnimationFrame(introRaf); introRaf = 0; } };
+    // la inercia depende del tiempo, no de los fotogramas: igual de suave en un móvil lento
+    const tick = now => {
+      const dt = Math.min(now - prev, 100);
+      prev = now;
+      cur += (aim - cur) * (1 - Math.exp(-dt / 85));
+      if (Math.abs(aim - cur) < 0.03) { cur = aim; raf = 0; } else raf = requestAnimationFrame(tick);
+      show(cur);
+    };
+    const go = v => {
+      aim = clamp(v, -8, 108);
+      used = true;
+      if (reduce) { cur = aim; show(cur); return; }
+      if (!raf) { prev = performance.now(); raf = requestAnimationFrame(tick); }
+    };
+    const follow = e => {
+      const r = el.getBoundingClientRect();
+      go(((e.clientX - r.left) / r.width) * 116 - 8);
+    };
 
-    cmp.addEventListener('pointerdown', e => {
+    el.addEventListener('pointerdown', e => {
       if (e.button > 0) return;
-      rect = cmp.getBoundingClientRect();
       sx = e.clientX; sy = e.clientY;
-      stopIntro();
-      if (e.pointerType === 'mouse') {
-        mode = 2;
-        cmp.setPointerCapture(e.pointerId);
-        cmp.classList.add('is-drag');
-        set(fromX(e.clientX));
-        markUsed();
-        e.preventDefault();
-      } else {
-        mode = 1; // esperamos a ver si el gesto es horizontal o es scroll
-      }
+      if (e.pointerType === 'mouse') { mode = 2; el.setPointerCapture(e.pointerId); follow(e); }
+      else mode = 1; // esperamos a ver si el gesto es horizontal o es scroll
     });
-    cmp.addEventListener('pointermove', e => {
+    el.addEventListener('pointermove', e => {
+      if (e.pointerType === 'mouse') { follow(e); return; }
       if (!mode) return;
       if (mode === 1) {
         const dx = Math.abs(e.clientX - sx);
         const dy = Math.abs(e.clientY - sy);
-        if (dx > 6 && dx > dy) {
-          mode = 2;
-          try { cmp.setPointerCapture(e.pointerId); } catch (_) { /* ok */ }
-          cmp.classList.add('is-drag');
-          markUsed();
-        } else {
-          if (dy > 10) mode = 0;
-          return;
-        }
+        if (dx <= 4 || dx <= dy) { if (dy > 10) mode = 0; return; }
+        mode = 2;
+        try { el.setPointerCapture(e.pointerId); } catch (_) { /* ok */ }
       }
-      set(fromX(e.clientX));
+      follow(e);
     });
-    cmp.addEventListener('pointerup', e => {
-      if (mode === 1) { set(fromX(e.clientX)); markUsed(); } // toque simple: salta ahí
-      mode = 0;
-      cmp.classList.remove('is-drag');
-    });
-    cmp.addEventListener('pointercancel', () => { mode = 0; cmp.classList.remove('is-drag'); });
-    cmp.addEventListener('dragstart', e => e.preventDefault());
-
-    knob.addEventListener('keydown', e => {
-      const st = e.shiftKey ? 10 : 4;
-      const map = { ArrowLeft: -st, ArrowDown: -st, ArrowRight: st, ArrowUp: st, Home: -100, End: 100 };
-      if (e.key in map) {
-        e.preventDefault();
-        stopIntro();
-        markUsed();
-        set(e.key === 'Home' ? 0 : e.key === 'End' ? 100 : p + map[e.key]);
-      }
+    el.addEventListener('pointerup', e => { if (mode === 1) follow(e); mode = 0; }); // toque simple: va hasta ahí
+    el.addEventListener('pointercancel', () => { mode = 0; });
+    el.addEventListener('dragstart', e => e.preventDefault());
+    el.addEventListener('keydown', e => {
+      const st = e.shiftKey ? 12 : 4;
+      const step = { ArrowLeft: -st, ArrowDown: -st, ArrowRight: st, ArrowUp: st }[e.key];
+      if (step) { e.preventDefault(); go(clamp(aim, 0, 100) + step); }
+      else if (e.key === 'Home') { e.preventDefault(); go(-8); }
+      else if (e.key === 'End') { e.preventDefault(); go(108); }
     });
 
-    // pequeño vaivén la primera vez que aparece, para invitar a arrastrar
-    const intro = () => {
+    // la primera vez que se ve, un barrido corto para que se entienda el gesto
+    el._intro = () => {
       if (reduce || used) return;
-      const keys = [50, 30, 70, 50];
-      const dur = 720;
-      const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-      let t0 = 0;
-      const tick = now => {
-        if (!t0) t0 = now;
-        const t = (now - t0) / dur;
-        const seg = Math.floor(t);
-        if (seg >= keys.length - 1) { set(50); introRaf = 0; return; }
-        set(keys[seg] + (keys[seg + 1] - keys[seg]) * ease(t - seg));
-        introRaf = requestAnimationFrame(tick);
+      const t0 = performance.now() + 450 + (n % 3) * 160;
+      const swing = n % 2 ? -18 : 18;
+      const run = now => {
+        if (used) return;
+        const k = clamp((now - t0) / 1900, 0, 1);
+        cur = aim = k >= 1 ? 50 : 50 + Math.sin(k * Math.PI * 2) * swing * (1 - k * 0.35);
+        show(cur);
+        if (k < 1) requestAnimationFrame(run);
       };
-      introRaf = requestAnimationFrame(tick);
+      requestAnimationFrame(run);
     };
-    if (hasIO) {
-      const cio = new IntersectionObserver(es => {
-        if (es[0].isIntersecting) { cio.disconnect(); setTimeout(intro, 450); }
-      }, { threshold: 0.6 });
-      cio.observe(cmp);
-    }
-  }
+    show(50);
+    if (fuseIO) fuseIO.observe(el);
+  });
 
   /* ---------- Vídeos: solo se reproducen cuando se ven ---------- */
   const vids = $$('video[data-autoplay]');
@@ -331,40 +315,39 @@
     vids.forEach(v => { v.muted = true; vio.observe(v); });
   }
 
-  /* ---------- Render: puertas gris / terracota ---------- */
-  const render = $('#render');
-  if (render) {
-    const btns = $$('.toggle button', render);
-    btns.forEach(b => b.addEventListener('click', () => {
-      render.classList.toggle('is-terracota', b.dataset.c === 'terracota');
-      btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    }));
-  }
-
   /* ---------- Galería ---------- */
   const G = {
     oficina: {
       t: 'Oficina Brianna · De local a oficina',
       i: [
+        ['video/oficina.mp4', 'La oficina terminada, en vídeo.', 'img/oficina-video-poster.jpg'],
         ['img/oficina-lamas-1600.jpg', 'Pared de lamas de madera entre dos muros verdes con flores.'],
         ['img/oficina-despues-1400.jpg', 'Después: zona de trabajo con la sala de reuniones al fondo.'],
         ['img/oficina-antes-1400.jpg', 'Antes: el local comercial tal y como lo encontramos.'],
         ['img/oficina-fachada-antes.jpg', 'Antes: la fachada del local.'],
-        ['img/oficina-puerta.jpg', 'Puerta de vidrio con las áreas de Brianna: construcción, amianto y mantenimiento.']
+        ['img/oficina-puerta.jpg', 'Puerta de vidrio con los departamentos de Brianna.']
       ]
     },
     comunidad: {
       t: 'Comunidad de propietarios · Barcelona',
       i: [
-        ['img/comunidad-cubierta.jpg', 'Sustitución de la cubierta del trastero y remate del muro.'],
         ['img/comunidad-lavadero.jpg', 'Baño y lavadero comunitario, totalmente terminado.'],
-        ['img/comunidad-bano.jpg', 'Reforma integral del baño y lavadero de uso comunitario.'],
+        ['img/comunidad-cubierta.jpg', 'Sustitución de la cubierta del trastero y remate del muro.'],
+        ['img/comunidad-bano.jpg', 'Falso techo liso con focos empotrados y alicatado completo.'],
         ['img/comunidad-lucernario.jpg', 'Lucernario del portal limpio: vuelve la luz natural.']
       ]
     },
     masia: {
       t: 'Mas Flassià · Vidreres (Girona)',
       i: [['img/mas-flassia.jpg', 'Comienza la remodelación de un lugar con historia, sin perder su esencia.']]
+    },
+    jardines: {
+      t: 'Muro verde · Oficina Brianna',
+      i: [
+        ['video/oficina.mp4', 'El muro verde de la oficina, en vídeo.', 'img/oficina-video-poster.jpg'],
+        ['img/jardin-muro-flores.jpg', 'Hojas, helechos y flores de cerca.'],
+        ['img/oficina-lamas-1600.jpg', 'Dos paños verdes a los lados de la pared de lamas.']
+      ]
     },
     melianta: {
       t: 'Habitaciones Melianta',
@@ -395,6 +378,9 @@
     prevBtn.hidden = nextBtn.hidden = n < 2;
     prevBtn.disabled = idx === 0;
     nextBtn.disabled = idx === n - 1;
+    $$('video', track).forEach(v => {
+      if (v.parentNode === track.children[idx]) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } else v.pause();
+    });
   }
   function openLB(key, start) {
     const g = G[key];
@@ -405,13 +391,21 @@
     lastFocus = document.activeElement;
     lbTitle.textContent = g.t;
     track.textContent = '';
-    g.i.forEach(([src, cap]) => {
+    g.i.forEach(([src, cap, poster]) => {
       const fig = document.createElement('figure');
       fig.className = 'lb__slide';
-      const img = new Image();
-      img.decoding = 'async';
-      img.alt = cap;
-      img.addEventListener('load', () => img.classList.add('ok'));
+      const img = document.createElement(poster ? 'video' : 'img');
+      if (poster) {
+        img.className = 'ok';
+        img.poster = poster;
+        img.muted = img.loop = img.playsInline = true;
+        img.setAttribute('playsinline', '');
+        img.setAttribute('aria-label', cap);
+      } else {
+        img.decoding = 'async';
+        img.alt = cap;
+        img.addEventListener('load', () => img.classList.add('ok'));
+      }
       img.src = src;
       const fc = document.createElement('figcaption');
       fc.textContent = cap;
@@ -470,6 +464,7 @@
 
   /* ---------- Formulario → mensaje directo de Instagram ---------- */
   const form = $('#brief');
+  const DEP = { construction: 'Construction', comunidades: 'Comunidades', jardines: 'Jardines' }[document.body.dataset.dep];
   const toastEl = $('#toast');
   let toastT = 0;
   const toast = (msg, ms) => {
@@ -513,7 +508,7 @@
         return;
       }
       const text = [
-        'Hola BDC, me gustaría pedir presupuesto.',
+        'Hola BDC, me gustaría pedir presupuesto' + (DEP ? ' a Brianna ' + DEP : '') + '.',
         tipos.length ? 'Tipo de trabajo: ' + tipos.join(', ') : '',
         lugar ? 'Población: ' + lugar : '',
         msg ? 'Proyecto: ' + msg : '',

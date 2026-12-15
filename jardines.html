@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brianna Jardines · Mantenimiento de jardines todo el año | BDC</title>
+<meta name="description" content="Mantenimiento integral de jardines durante todo el año, diseño y ejecución de jardines y sistemas de riego. Brianna Design &amp; Construction, Lloret de Mar y Girona.">
+<meta name="theme-color" content="#20402A">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brianna Jardines · BDC">
+<meta property="og:description" content="Mantenimiento integral de jardines durante todo el año, diseño y ejecución de jardines y sistemas de riego. Brianna Design &amp; Construction, Lloret de Mar y Girona.">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap">
+<link rel="preload" as="image" href="img/dep-jardines-900.jpg" fetchpriority="high">
+<link rel="stylesheet" href="css/style.css">
+<script>
+document.documentElement.classList.add('js');
+/* Al volver de un departamento, su foto regresa a la plaquita de la que salió */
+addEventListener('pagereveal', function (e) {
+  if (!e.viewTransition || !window.navigation || !navigation.activation || !navigation.activation.from) return;
+  var f = new URL(navigation.activation.from.url).pathname.split('/').pop();
+  var a = f && !document.querySelector('.dhero') && document.querySelector('.plate[href="' + f + '"]');
+  if (!a) return;
+  document.querySelectorAll('.plates .rv').forEach(function (p) { p.classList.add('in'); });
+  var m = a.querySelector('.plate__media');
+  m.style.viewTransitionName = 'dep';
+  e.viewTransition.finished.finally(function () { m.style.viewTransitionName = ''; });
+});
+</script>
+</head>
+<body class="dep" data-dep="jardines">
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-logo" viewBox="5 1 82 102">
+    <g fill="none" stroke="currentColor" stroke-width="7" stroke-miterlimit="10">
+      <path d="M11 102V29.5L38 7.5l27 22V102"/>
+      <path d="M11 38h32.5a7.25 7.25 0 0 1 0 14.5H11"/>
+      <path d="M43.5 52.5a8.5 8.5 0 0 1 0 17H22.5V102"/>
+      <path d="M36.5 70l16 32"/>
+    </g>
+    <path fill="currentColor" d="M72 51.5l13 6V102H72z"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.3" cy="6.7" r="1.15" fill="currentColor"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-drag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></symbol>
+</svg>
+
+<!-- ============ CABECERA ============ -->
+<header class="hdr" id="hdr">
+  <div class="hdr__in wrap">
+    <a href="index.html" class="brand" aria-label="BDC, Brianna Design and Construction: ir al inicio">
+      <svg class="brand__mark" aria-hidden="true"><use href="#i-logo"/></svg>
+      <span class="brand__txt"><b>BDC<i>.SL</i></b><small>Brianna Jardines</small></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="construction.html">Construction</a>
+      <a href="comunidades.html">Comunidades</a>
+      <a href="jardines.html" aria-current="page">Jardines</a>
+      <a href="index.html#antes-despues">Antes y después</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn--oak btn--sm hdr__cta" href="#contacto"><span>Pedir presupuesto</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="burger__label">Menú</span>
+      <span class="burger__lines" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu__slats" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i></div>
+  <nav class="menu__nav" aria-label="Menú móvil">
+    <a href="construction.html" style="--i:0"><i class="sq sq--construction" aria-hidden="true"></i>Construction</a>
+    <a href="comunidades.html" style="--i:1"><i class="sq sq--comunidades" aria-hidden="true"></i>Comunidades</a>
+    <a href="jardines.html" style="--i:2" aria-current="page"><i class="sq sq--jardines" aria-hidden="true"></i>Jardines</a>
+    <a href="index.html#antes-despues" style="--i:3"><i class="sq" aria-hidden="true"></i>Antes y después</a>
+    <a href="#contacto" style="--i:4"><i class="sq" aria-hidden="true"></i>Contacto</a>
+  </nav>
+  <div class="menu__foot" style="--i:5">
+    <a href="https://www.instagram.com/_bdcconstruction/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>@_bdcconstruction</a>
+    <span>Lloret de Mar · Girona</span>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ============ PRESENTACIÓN ============ -->
+<section class="dhero" id="top" aria-labelledby="dep-h1">
+  <div class="wrap dhero__grid">
+    <div class="dhero__text">
+      <a class="back di" style="--i:0" href="index.html#departamentos"><svg aria-hidden="true"><use href="#i-left"/></svg>Todos los departamentos</a>
+      <h1 class="dhero__title di" style="--i:1" id="dep-h1"><small>Brianna</small>Jardines</h1>
+      <p class="dhero__lead di" style="--i:2">Mantenimiento integral de jardines, para que estén siempre cuidados durante todo el año.</p>
+      <div class="dhero__cta di" style="--i:3">
+        <a class="btn btn--acc" href="#contacto"><span>Pedir presupuesto</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost" href="#trabajos"><span>Ver trabajos</span></a>
+      </div>
+    </div>
+    <figure class="dhero__fig">
+      <div class="dhero__media"><img src="img/dep-jardines-900.jpg" width="900" height="675" alt="Muro verde con hojas, helechos y flores claras" fetchpriority="high"></div>
+      <figcaption>Muro verde de nuestra oficina</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ SERVICIOS ============ -->
+<section class="dsvc" id="servicios" aria-labelledby="sv-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="label rv">Servicios</p>
+      <h2 class="h2 rv" id="sv-title">Un jardín cuidado, <span class="tone">los doce meses.</span></h2>
+    </header>
+    <div class="tiles tiles--3">
+      <article class="tile rv" style="--d:0.00s">
+        <span class="tile__n">01</span>
+        <h3>Mantenimiento integral</h3>
+        <p>Cuidamos tu jardín y tu piscina de forma continua, también fuera de temporada.</p>
+        <ul><li>Jardines</li><li>Piscinas</li><li>Todo el año</li></ul>
+      </article>
+      <article class="tile rv" style="--d:0.07s">
+        <span class="tile__n">02</span>
+        <h3>Diseño y ejecución de jardines</h3>
+        <p>Pensamos el jardín contigo y lo llevamos a cabo, desde cero o sobre lo que ya tienes.</p>
+        <ul><li>Diseño a medida</li><li>Plantación</li><li>Ejecución completa</li></ul>
+      </article>
+      <article class="tile rv" style="--d:0.14s">
+        <span class="tile__n">03</span>
+        <h3>Sistemas de riego</h3>
+        <p>Instalamos el riego para que cada zona reciba el agua que necesita.</p>
+        <ul><li>Instalación</li><li>Jardines nuevos</li><li>Jardines existentes</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRABAJOS ============ -->
+<section class="projects" id="trabajos" aria-labelledby="pr-title">
+  <div class="wrap">
+    <header class="sec-head sec-head--split">
+      <div>
+        <p class="label rv">Trabajos</p>
+        <h2 class="h2 rv" id="pr-title">El verde también <span class="tone">forma parte del proyecto.</span></h2>
+      </div>
+      <p class="sec-head__aside rv">El muro verde de nuestra oficina, montado entre lamas de madera.</p>
+    </header>
+    <div class="wgrid wgrid--3">
+      <button class="shot rv" type="button" data-gallery="jardines" data-index="0" style="--d:0.00s" aria-label="Ver el vídeo del muro verde">
+        <video muted loop playsinline preload="none" poster="img/oficina-video-poster.jpg" data-autoplay aria-hidden="true"><source src="video/oficina.mp4" type="video/mp4"></video>
+        <span>Muro verde, en vídeo<svg aria-hidden="true"><use href="#i-play"/></svg></span>
+      </button>
+      <button class="shot rv" type="button" data-gallery="jardines" data-index="1" style="--d:0.08s" aria-label="Ampliar: hojas y flores de cerca">
+        <img src="img/jardin-muro-flores.jpg" width="900" height="675" loading="lazy" decoding="async" alt="">
+        <span>Hojas y flores de cerca<svg aria-hidden="true"><use href="#i-plus"/></svg></span>
+      </button>
+      <button class="shot rv" type="button" data-gallery="jardines" data-index="2" style="--d:0.00s" aria-label="Ampliar: muro verde y madera">
+        <img src="img/oficina-lamas-900.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="">
+        <span>Verde y madera<svg aria-hidden="true"><use href="#i-plus"/></svg></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OTROS DEPARTAMENTOS ============ -->
+<section class="others" aria-labelledby="ot-title">
+  <div class="wrap">
+    <h2 class="label rv" id="ot-title">Otros departamentos</h2>
+    <div class="others__grid">
+      <a class="other rv" data-dep="construction" data-vt href="construction.html" style="--d:0.00s">
+        <div class="other__media"><img src="img/dep-construction-800.jpg" width="800" height="600" loading="lazy" decoding="async" alt=""></div>
+        <span class="other__txt"><small>Departamento de obra</small><b>Brianna Construction</b></span>
+        <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+      <a class="other rv" data-dep="comunidades" data-vt href="comunidades.html" style="--d:0.08s">
+        <div class="other__media"><img src="img/dep-comunidades-900.jpg" width="900" height="675" loading="lazy" decoding="async" alt=""></div>
+        <span class="other__txt"><small>Comunidades de propietarios</small><b>Brianna Comunidades</b></span>
+        <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="contact" id="contacto" aria-labelledby="ct-title">
+  <div class="wrap contact__grid">
+    <div class="contact__copy">
+      <p class="label rv">Contacto</p>
+      <h2 class="h2 rv" id="ct-title">¿Hablamos <span class="tone">de tu jardín?</span></h2>
+      <p class="contact__lead rv">Cuéntanos qué quieres hacer y te respondemos por mensaje directo en Instagram. Rellena la ficha: la copiamos por ti y solo tendrás que pegarla en el chat.</p>
+      <ul class="contact__list rv">
+        <li><span>Área</span>Brianna Jardines</li>
+        <li><span>Instagram</span><a href="https://www.instagram.com/_bdcconstruction/" target="_blank" rel="noopener">@_bdcconstruction</a></li>
+        <li><span>Zona</span>Lloret de Mar · Girona</li>
+        <li><span>Empresa</span>Brianna Design and Construction, S.L.</li>
+      </ul>
+    </div>
+
+    <form class="brief rv" id="brief" novalidate>
+      <fieldset class="brief__types">
+        <legend>¿Qué necesitas?</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="tipo" value="Mantenimiento de jardín"><span>Mantenimiento de jardín</span></label>
+          <label class="chip"><input type="checkbox" name="tipo" value="Diseño de jardín"><span>Diseño de jardín</span></label>
+          <label class="chip"><input type="checkbox" name="tipo" value="Riego"><span>Riego</span></label>
+          <label class="chip"><input type="checkbox" name="tipo" value="Piscina"><span>Piscina</span></label>
+        </div>
+      </fieldset>
+      <div class="brief__row">
+        <div class="field"><input id="f-name" name="nombre" type="text" placeholder=" " autocomplete="name"><label for="f-name">Nombre</label></div>
+        <div class="field"><input id="f-place" name="lugar" type="text" placeholder=" " autocomplete="address-level2"><label for="f-place">Población</label></div>
+      </div>
+      <div class="field field--area"><textarea id="f-msg" name="mensaje" rows="4" placeholder=" "></textarea><label for="f-msg">Cuéntanos el proyecto</label></div>
+      <button class="btn btn--navy btn--block" type="submit"><svg aria-hidden="true"><use href="#i-ig"/></svg><span>Enviar por Instagram</span></button>
+      <p class="brief__note">Se abre nuestro chat de Instagram y tu mensaje queda copiado: solo tienes que pegarlo y enviarlo.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ PIE ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__big" aria-hidden="true">BDC<span>.SL</span></p>
+    <div class="foot__row">
+      <a href="index.html" class="brand brand--foot" aria-label="Ir al inicio">
+        <svg class="brand__mark" aria-hidden="true"><use href="#i-logo"/></svg>
+        <span class="brand__txt"><b>BDC<i>.SL</i></b><small>Design &amp; Construction</small></span>
+      </a>
+      <nav class="foot__nav" aria-label="Pie de página">
+        <a href="construction.html">Construction</a>
+        <a href="comunidades.html">Comunidades</a>
+        <a href="jardines.html" aria-current="page">Jardines</a>
+        <a href="index.html#antes-despues">Antes y después</a>
+        <a href="index.html#proceso">Proceso</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a class="foot__ig" href="https://www.instagram.com/_bdcconstruction/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>@_bdcconstruction</a>
+    </div>
+    <p class="foot__legal"><span>© 2026 Brianna Design and Construction, S.L.</span><span>NIF B25979881</span><span>Lloret de Mar · Girona</span></p>
+  </div>
+</footer>
+
+<a class="fab" id="fab" href="https://ig.me/m/_bdcconstruction" target="_blank" rel="noopener" aria-label="Escríbenos por Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg><span>Escríbenos</span></a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+  <div class="lb__bar">
+    <p class="lb__title" id="lb-title"></p>
+    <p class="lb__count" aria-live="polite"></p>
+    <button class="lb__close" type="button" aria-label="Cerrar galería"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="lb__track" id="lb-track"></div>
+  <button class="lb__nav lb__nav--prev" type="button" aria-label="Foto anterior"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+  <button class="lb__nav lb__nav--next" type="button" aria-label="Foto siguiente"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
