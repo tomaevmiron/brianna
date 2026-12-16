@@ -17,21 +17,20 @@
 <link rel="apple-touch-icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap">
-<link rel="preload" as="image" href="img/oficina-lamas-900.jpg" imagesrcset="img/oficina-lamas-900.jpg 900w, img/oficina-lamas-1600.jpg 1600w" imagesizes="(min-width: 900px) 52vw, 100vw" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&amp;family=Jost:wght@400;500&amp;display=swap">
+<link rel="preload" as="image" href="img/oficina-despues-800.jpg" imagesrcset="img/oficina-despues-800.jpg 800w, img/oficina-despues-1400.jpg 1400w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="css/style.css?v=3">
 <script>
 document.documentElement.classList.add('js');
-/* Al volver de un departamento, su foto regresa a la plaquita de la que salió */
+/* Al volver de un departamento, su foto regresa a la ficha de la que salió */
 addEventListener('pagereveal', function (e) {
   if (!e.viewTransition || !window.navigation || !navigation.activation || !navigation.activation.from) return;
   var f = new URL(navigation.activation.from.url).pathname.split('/').pop();
-  var a = f && !document.querySelector('.dhero') && document.querySelector('.plate[href="' + f + '"]');
+  var a = f && !document.querySelector('.pdp') && document.querySelector('.card__media[href="' + f + '"]');
   if (!a) return;
-  document.querySelectorAll('.plates .rv').forEach(function (p) { p.classList.add('in'); });
-  var m = a.querySelector('.plate__media');
-  m.style.viewTransitionName = 'dep';
-  e.viewTransition.finished.finally(function () { m.style.viewTransitionName = ''; });
+  document.querySelectorAll('.cards .rv').forEach(function (p) { p.classList.add('in'); });
+  a.style.viewTransitionName = 'dep';
+  e.viewTransition.finished.finally(function () { a.style.viewTransitionName = ''; });
 });
 </script>
 <script type="application/ld+json">
@@ -63,292 +62,217 @@ addEventListener('pagereveal', function (e) {
     </g>
     <path fill="currentColor" d="M72 51.5l13 6V102H72z"/>
   </symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 12h15M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.3" cy="6.7" r="1.15" fill="currentColor"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="4.5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M3 5h18v14H3zM3 5.5l9 7.5 9-7.5"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M6 6l12 12M18 6L6 18"/></symbol>
-  <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M15 5l-7 7 7 7"/></symbol>
-  <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M9 5l7 7-7 7"/></symbol>
-  <symbol id="i-drag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M5 5l14 14M19 5L5 19"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M9 5l7 7-7 7"/></symbol>
 </svg>
 
-<!-- ============ CABECERA ============ -->
-<header class="hdr" id="hdr">
-  <div class="hdr__in wrap">
-    <a href="#top" class="brand" aria-label="BDC, Brianna Design and Construction: ir al inicio">
-      <svg class="brand__mark" aria-hidden="true"><use href="#i-logo"/></svg>
-      <span class="brand__txt"><b>BDC<i>.SL</i></b><small>Design &amp; Construction</small></span>
-    </a>
-    <nav class="nav" aria-label="Principal">
-      <a href="construction.html">Construction</a>
-      <a href="comunidades.html">Comunidades</a>
-      <a href="jardines.html">Jardines</a>
-      <a href="#antes-despues">Antes y después</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-    <a class="btn btn--oak btn--sm hdr__cta" href="#contacto"><span>Pedir presupuesto</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    <button class="burger" type="button" aria-expanded="false" aria-controls="menu">
-      <span class="burger__label">Menú</span>
-      <span class="burger__lines" aria-hidden="true"><i></i><i></i></span>
-    </button>
-  </div>
-</header>
-
-<div class="menu" id="menu" aria-hidden="true">
-  <div class="menu__slats" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i></div>
-  <nav class="menu__nav" aria-label="Menú móvil">
-    <a href="construction.html" style="--i:0"><i class="sq sq--construction" aria-hidden="true"></i>Construction</a>
-    <a href="comunidades.html" style="--i:1"><i class="sq sq--comunidades" aria-hidden="true"></i>Comunidades</a>
-    <a href="jardines.html" style="--i:2"><i class="sq sq--jardines" aria-hidden="true"></i>Jardines</a>
-    <a href="#antes-despues" style="--i:3"><i class="sq" aria-hidden="true"></i>Antes y después</a>
-    <a href="#contacto" style="--i:4"><i class="sq" aria-hidden="true"></i>Contacto</a>
-  </nav>
-  <div class="menu__foot" style="--i:5">
-    <a href="https://www.instagram.com/_bdcconstruction/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>@_bdcconstruction</a>
-    <span>Lloret de Mar · Girona</span>
-  </div>
+<!-- ============ FRANJA Y CABECERA ============ -->
+<div class="top" id="hdr">
+  <div class="bar"><div class="bar__track"><ul><li>Reformas integrales · Obra nueva · Rehabilitación</li><li>Comunidades de propietarios</li><li>Jardines cuidados todo el año</li><li>Lloret de Mar · Girona</li><li>Reformas integrales · Obra nueva · Rehabilitación</li><li>Comunidades de propietarios</li><li>Jardines cuidados todo el año</li><li>Lloret de Mar · Girona</li></ul><ul aria-hidden="true"><li>Reformas integrales · Obra nueva · Rehabilitación</li><li>Comunidades de propietarios</li><li>Jardines cuidados todo el año</li><li>Lloret de Mar · Girona</li><li>Reformas integrales · Obra nueva · Rehabilitación</li><li>Comunidades de propietarios</li><li>Jardines cuidados todo el año</li><li>Lloret de Mar · Girona</li></ul></div></div>
+  <header class="hdr">
+    <div class="hdr__l">
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><i></i><i></i><i></i></button>
+      <a class="ico" href="https://www.instagram.com/_bdcconstruction/" target="_blank" rel="noopener" aria-label="Instagram de BDC"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+      <nav class="nav" aria-label="Departamentos"><a href="construction.html">Construction</a><a href="comunidades.html">Comunidades</a><a href="jardines.html">Jardines</a></nav>
+    </div>
+    <a href="#top" class="brand" aria-label="BDC, Brianna Design and Construction: ir al inicio"><svg class="brand__mark" aria-hidden="true"><use href="#i-logo"/></svg><span>BDC.SL</span></a>
+    <div class="hdr__r">
+      <nav class="nav" aria-label="Secciones"><a href="#antes-despues">Antes y después</a><a href="#contacto">Contacto</a></nav>
+      <a class="ico ico--msg" href="#contacto" aria-label="Pedir presupuesto"><svg aria-hidden="true"><use href="#i-msg"/></svg></a>
+    </div>
+  </header>
 </div>
+
+<div class="menu" id="menu" inert>
+  <button class="menu__close ico" type="button" aria-label="Cerrar el menú"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  <nav class="menu__nav" aria-label="Menú móvil">
+    <a href="construction.html">Construction<small>Departamento de obra</small></a>
+    <a href="comunidades.html">Comunidades<small>Comunidades de propietarios</small></a>
+    <a href="jardines.html">Jardines<small>Jardines y exteriores</small></a>
+    <a href="#antes-despues">Antes y después</a>
+    <a href="#proceso">Cómo trabajamos</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <div class="menu__foot"><a href="https://www.instagram.com/_bdcconstruction/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>@_bdcconstruction</a><span>Lloret de Mar · Girona</span></div>
+</div>
+<div class="veil" id="veil"></div>
 
 <main id="main">
 
-<!-- ============ HERO ============ -->
+<!-- ============ FOTO PRINCIPAL ============ -->
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="hero__text">
-    <p class="kicker">Brianna Design &amp; Construction</p>
-    <h1 class="hero__title" id="hero-title">
-      <span class="ln"><span style="--i:0">Diseño,</span></span>
-      <span class="ln"><span style="--i:1">construcción y</span></span>
-      <span class="ln"><span style="--i:2"><em>transformación.</em></span></span>
-    </h1>
-    <p class="hero__lead">Obras y reformas, comunidades de propietarios y jardines en Lloret de Mar y Girona. Calidad, seriedad y buenos acabados, de la primera visita a la entrega.</p>
-    <div class="hero__cta">
-      <a class="btn btn--oak" href="#contacto"><span>Cuéntanos tu proyecto</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="btn btn--ghost" href="#departamentos"><span>Ver departamentos</span></a>
-    </div>
-    <nav class="hero__deps" aria-label="Departamentos">
-      <a href="construction.html"><i class="sq sq--construction" aria-hidden="true"></i>Construction</a>
-      <a href="comunidades.html"><i class="sq sq--comunidades" aria-hidden="true"></i>Comunidades</a>
-      <a href="jardines.html"><i class="sq sq--jardines" aria-hidden="true"></i>Jardines</a>
-    </nav>
+  <img class="hero__img" src="img/oficina-despues-800.jpg" srcset="img/oficina-despues-800.jpg 800w, img/oficina-despues-1400.jpg 1400w" sizes="100vw" width="800" height="1067" alt="Nuestra oficina, reformada por nosotros: lamas de madera, muro verde con flores y suelo de madera" fetchpriority="high">
+  <div class="hero__txt">
+    <p class="eye di" style="--i:0">Lloret de Mar · Girona</p>
+    <h1 class="hero__title di" style="--i:1" id="hero-title">Diseño, construcción y transformación</h1>
+    <a class="btn btn--ghost di" style="--i:2" href="#departamentos"><span>Ver departamentos</span></a>
   </div>
-
-  <figure class="hero__media" aria-label="Nuestra oficina: pared de lamas de madera entre dos muros verdes con flores">
-    <div class="slats" id="slats">
-      <div class="slat" style="--i:0"><div class="slat__in"><img src="img/oficina-lamas-900.jpg" srcset="img/oficina-lamas-900.jpg 900w, img/oficina-lamas-1600.jpg 1600w" sizes="(min-width: 900px) 52vw, 100vw" width="900" height="1200" alt="" fetchpriority="high"></div></div>
-      <div class="slat" style="--i:1"><div class="slat__in"><img src="img/oficina-lamas-900.jpg" srcset="img/oficina-lamas-900.jpg 900w, img/oficina-lamas-1600.jpg 1600w" sizes="(min-width: 900px) 52vw, 100vw" width="900" height="1200" alt=""></div></div>
-      <div class="slat" style="--i:2"><div class="slat__in"><img src="img/oficina-lamas-900.jpg" srcset="img/oficina-lamas-900.jpg 900w, img/oficina-lamas-1600.jpg 1600w" sizes="(min-width: 900px) 52vw, 100vw" width="900" height="1200" alt=""></div></div>
-      <div class="slat" style="--i:3"><div class="slat__in"><img src="img/oficina-lamas-900.jpg" srcset="img/oficina-lamas-900.jpg 900w, img/oficina-lamas-1600.jpg 1600w" sizes="(min-width: 900px) 52vw, 100vw" width="900" height="1200" alt=""></div></div>
-      <div class="slat" style="--i:4"><div class="slat__in"><img src="img/oficina-lamas-900.jpg" srcset="img/oficina-lamas-900.jpg 900w, img/oficina-lamas-1600.jpg 1600w" sizes="(min-width: 900px) 52vw, 100vw" width="900" height="1200" alt=""></div></div>
-      <div class="slat" style="--i:5"><div class="slat__in"><img src="img/oficina-lamas-900.jpg" srcset="img/oficina-lamas-900.jpg 900w, img/oficina-lamas-1600.jpg 1600w" sizes="(min-width: 900px) 52vw, 100vw" width="900" height="1200" alt=""></div></div>
-      <div class="slat" style="--i:6"><div class="slat__in"><img src="img/oficina-lamas-900.jpg" srcset="img/oficina-lamas-900.jpg 900w, img/oficina-lamas-1600.jpg 1600w" sizes="(min-width: 900px) 52vw, 100vw" width="900" height="1200" alt=""></div></div>
-    </div>
-    <figcaption class="hero__cap"><b>Nuestra oficina</b><span>Reformada por nosotros</span></figcaption>
-  </figure>
 </section>
 
 <!-- ============ DEPARTAMENTOS ============ -->
 <section class="deps" id="departamentos" aria-labelledby="dep-title">
+  <h2 class="sr" id="dep-title">Departamentos</h2>
   <div class="wrap">
-    <header class="sec-head sec-head--split">
-      <div>
-        <p class="label rv"><span>01</span>Departamentos</p>
-        <h2 class="h2 rv" id="dep-title">Tres departamentos, <span class="tone">una misma firma.</span></h2>
-      </div>
-      <p class="sec-head__aside rv">Entra en el que necesites: dentro tienes sus servicios, trabajos y fotos.</p>
-    </header>
-    <div class="plates">
-      <a class="plate rv" data-dep="construction" data-vt href="construction.html" style="--d:0.00s">
-        <div class="plate__media"><img src="img/portada-construction-800.jpg" srcset="img/portada-construction-800.jpg 800w, img/portada-construction-1152.jpg 1152w" sizes="(min-width: 960px) 30vw, (min-width: 640px) 42vw, 92vw" width="800" height="600" style="object-position:50% 60%" alt="Interior de una casa en plena reforma, con una mesa de planos, un casco y vistas al mar entre pinos"></div>
-        <div class="plate__body">
-          <p class="plate__kind">Departamento de obra</p>
-          <h3 class="plate__name"><small>Brianna</small>Construction</h3>
-          <p class="plate__txt">Reformamos, construimos y rehabilitamos: de la primera visita a la entrega de llaves.</p>
-          <ul class="plate__tags"><li>Reformas integrales</li><li>Obra nueva</li><li>Rehabilitación</li></ul>
-          <span class="plate__go">Ver departamento <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    <div class="cards cards--3">
+      <article class="card rv" data-dep="construction" style="--d:0.00s">
+        <a class="card__media" data-vt href="construction.html" tabindex="-1" aria-hidden="true"><img src="img/portada-construction-800.jpg" srcset="img/portada-construction-800.jpg 800w, img/portada-construction-1152.jpg 1152w" sizes="(min-width: 900px) 30vw, 94vw" width="800" height="600" style="object-position:47% 60%" alt=""><span class="cap"></span></a>
+        <div class="card__body">
+          <h3 class="card__name"><a data-vt href="construction.html">Brianna Construction</a></h3>
+          <p class="card__line">Reformas&nbsp;· Obra&nbsp;nueva&nbsp;· Rehabilitación</p>
+          <p class="card__txt">Reformamos, construimos y rehabilitamos: de la primera visita a la entrega de llaves.</p>
+          <div class="sws" role="group" aria-label="Fotos de Brianna Construction">
+            <button type="button" class="sw" aria-pressed="true" aria-label="Portada" data-src="img/portada-construction-800.jpg" data-srcset="img/portada-construction-800.jpg 800w, img/portada-construction-1152.jpg 1152w" data-pos="47% 60%" data-alt="Interior de una casa en plena reforma, con una mesa de planos, un casco y vistas al mar entre pinos" data-cap=""><img src="img/mini/p-con.jpg" width="72" height="72" alt="" loading="lazy" decoding="async"></button>
+            <button type="button" class="sw" aria-pressed="false" aria-label="Oficina Brianna" data-src="img/oficina-despues-800.jpg" data-srcset="img/oficina-despues-800.jpg 800w, img/oficina-despues-1400.jpg 1400w" data-pos="50% 60%" data-alt="Oficina de Brianna terminada, con pared de lamas, muro verde y suelo de madera" data-cap="Oficina Brianna"><img src="img/mini/oficina.jpg" width="72" height="72" alt="" loading="lazy" decoding="async"></button>
+            <button type="button" class="sw" aria-pressed="false" aria-label="Mas Flassià, Vidreres" data-src="img/mas-flassia.jpg" data-pos="60% 50%" data-alt="Fachada de piedra de la masía Mas Flassià" data-cap="Mas Flassià, Vidreres"><img src="img/mini/masia.jpg" width="72" height="72" alt="" loading="lazy" decoding="async"></button>
+            <button type="button" class="sw" aria-pressed="false" aria-label="Habitaciones Melianta (render)" data-src="img/melianta-dormitorio.jpg" data-pos="50% 50%" data-alt="Render de un dormitorio con armario empotrado claro" data-cap="Habitaciones Melianta (render)"><img src="img/mini/dormitorio.jpg" width="72" height="72" alt="" loading="lazy" decoding="async"></button>
+            <button type="button" class="sw" aria-pressed="false" aria-label="Diseño de cocina (render)" data-src="img/cocina-poster.jpg" data-pos="18% 50%" data-alt="Render de una cocina blanca en L" data-cap="Diseño de cocina (render)"><img src="img/mini/cocina.jpg" width="72" height="72" alt="" loading="lazy" decoding="async"></button>
+          </div>
         </div>
-      </a>
-      <a class="plate rv" data-dep="comunidades" data-vt href="comunidades.html" style="--d:0.09s">
-        <div class="plate__media"><img src="img/portada-comunidades-800.jpg" srcset="img/portada-comunidades-800.jpg 800w, img/portada-comunidades-1152.jpg 1152w" sizes="(min-width: 960px) 30vw, (min-width: 640px) 42vw, 92vw" width="800" height="600" style="object-position:64% 22%" alt="Bloque de pisos blanco con terrazas, toldos azules y jardín comunitario en la entrada"></div>
-        <div class="plate__body">
-          <p class="plate__kind">Comunidades de propietarios</p>
-          <h3 class="plate__name"><small>Brianna</small>Comunidades</h3>
-          <p class="plate__txt">El edificio al día, por dentro y por fuera, con un mismo equipo para todo.</p>
-          <ul class="plate__tags"><li>Mantenimiento</li><li>Reformas</li><li>Electricidad</li><li>Fontanería</li></ul>
-          <span class="plate__go">Ver departamento <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </article>
+      <article class="card rv" data-dep="comunidades" style="--d:0.08s">
+        <a class="card__media" data-vt href="comunidades.html" tabindex="-1" aria-hidden="true"><img src="img/portada-comunidades-800.jpg" srcset="img/portada-comunidades-800.jpg 800w, img/portada-comunidades-1152.jpg 1152w" sizes="(min-width: 900px) 30vw, 94vw" width="800" height="600" style="object-position:66% 40%" alt=""><span class="cap"></span></a>
+        <div class="card__body">
+          <h3 class="card__name"><a data-vt href="comunidades.html">Brianna Comunidades</a></h3>
+          <p class="card__line">Mantenimiento&nbsp;· Reformas&nbsp;· Electricidad&nbsp;· Fontanería</p>
+          <p class="card__txt">El edificio al día, por dentro y por fuera, con un mismo equipo para todo.</p>
+          <div class="sws" role="group" aria-label="Fotos de Brianna Comunidades">
+            <button type="button" class="sw" aria-pressed="true" aria-label="Portada" data-src="img/portada-comunidades-800.jpg" data-srcset="img/portada-comunidades-800.jpg 800w, img/portada-comunidades-1152.jpg 1152w" data-pos="66% 40%" data-alt="Bloque de pisos blanco con terrazas, toldos azules y jardín comunitario en la entrada" data-cap=""><img src="img/mini/p-com.jpg" width="72" height="72" alt="" loading="lazy" decoding="async"></button>
+            <button type="button" class="sw" aria-pressed="false" aria-label="Lavadero comunitario" data-src="img/comunidad-lavadero.jpg" data-pos="40% 50%" data-alt="Baño y lavadero comunitario terminado" data-cap="Lavadero comunitario"><img src="img/mini/lavadero.jpg" width="72" height="72" alt="" loading="lazy" decoding="async"></button>
+            <button type="button" class="sw" aria-pressed="false" aria-label="Cubierta de trastero" data-src="img/comunidad-cubierta.jpg" data-pos="60% 50%" data-alt="Trastero con la cubierta nueva y el muro pintado de blanco" data-cap="Cubierta de trastero"><img src="img/mini/cubierta.jpg" width="72" height="72" alt="" loading="lazy" decoding="async"></button>
+            <button type="button" class="sw" aria-pressed="false" aria-label="Techo e iluminación" data-src="img/comunidad-bano.jpg" data-pos="60% 50%" data-alt="Falso techo liso con focos empotrados" data-cap="Techo e iluminación"><img src="img/mini/bano.jpg" width="72" height="72" alt="" loading="lazy" decoding="async"></button>
+            <button type="button" class="sw" aria-pressed="false" aria-label="Lucernario del portal" data-src="img/comunidad-lucernario.jpg" data-pos="50% 50%" data-alt="Lucernario limpio en el portal" data-cap="Lucernario del portal"><img src="img/mini/lucernario.jpg" width="72" height="72" alt="" loading="lazy" decoding="async"></button>
+          </div>
         </div>
-      </a>
-      <a class="plate rv" data-dep="jardines" data-vt href="jardines.html" style="--d:0.18s">
-        <div class="plate__media"><img src="img/portada-jardines-800.jpg" srcset="img/portada-jardines-800.jpg 800w, img/portada-jardines-1152.jpg 1152w" sizes="(min-width: 960px) 30vw, (min-width: 640px) 42vw, 92vw" width="800" height="600" style="object-position:46% 55%" alt="Jardín mediterráneo cuidado, con olivo, lavanda, camino de piedra y piscina"></div>
-        <div class="plate__body">
-          <p class="plate__kind">Jardines y exteriores</p>
-          <h3 class="plate__name"><small>Brianna</small>Jardines</h3>
-          <p class="plate__txt">Mantenimiento integral para que tu jardín esté cuidado durante todo el año.</p>
-          <ul class="plate__tags"><li>Mantenimiento</li><li>Diseño de jardines</li><li>Riego</li></ul>
-          <span class="plate__go">Ver departamento <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </article>
+      <article class="card rv" data-dep="jardines" style="--d:0.16s">
+        <a class="card__media" data-vt href="jardines.html" tabindex="-1" aria-hidden="true"><img src="img/portada-jardines-800.jpg" srcset="img/portada-jardines-800.jpg 800w, img/portada-jardines-1152.jpg 1152w" sizes="(min-width: 900px) 30vw, 94vw" width="800" height="600" style="object-position:43% 50%" alt=""><span class="cap"></span></a>
+        <div class="card__body">
+          <h3 class="card__name"><a data-vt href="jardines.html">Brianna Jardines</a></h3>
+          <p class="card__line">Mantenimiento&nbsp;· Diseño&nbsp;· Riego</p>
+          <p class="card__txt">Mantenimiento integral para que tu jardín esté cuidado durante todo el año.</p>
+          <div class="sws" role="group" aria-label="Fotos de Brianna Jardines">
+            <button type="button" class="sw" aria-pressed="true" aria-label="Portada" data-src="img/portada-jardines-800.jpg" data-srcset="img/portada-jardines-800.jpg 800w, img/portada-jardines-1152.jpg 1152w" data-pos="43% 50%" data-alt="Jardín mediterráneo cuidado, con olivo, lavanda, camino de piedra y piscina" data-cap=""><img src="img/mini/p-jar.jpg" width="72" height="72" alt="" loading="lazy" decoding="async"></button>
+            <button type="button" class="sw" aria-pressed="false" aria-label="Muro verde y madera" data-src="img/oficina-lamas-900.jpg" data-srcset="img/oficina-lamas-900.jpg 900w, img/oficina-lamas-1600.jpg 1600w" data-pos="50% 50%" data-alt="Pared de lamas de madera entre dos muros verdes con flores" data-cap="Muro verde y madera"><img src="img/mini/lamas.jpg" width="72" height="72" alt="" loading="lazy" decoding="async"></button>
+            <button type="button" class="sw" aria-pressed="false" aria-label="Hojas y flores de cerca" data-src="img/jardin-muro-flores.jpg" data-pos="50% 50%" data-alt="Hojas, helechos y flores claras de cerca" data-cap="Hojas y flores de cerca"><img src="img/mini/flores.jpg" width="72" height="72" alt="" loading="lazy" decoding="async"></button>
+          </div>
         </div>
-      </a>
+      </article>
     </div>
+    <p class="more rv"><a class="btn" href="#contacto"><span>Pedir presupuesto</span></a></p>
   </div>
 </section>
 
 <!-- ============ QUIÉNES SOMOS ============ -->
-<section class="about" id="nosotros" aria-labelledby="about-label">
-  <div class="wrap">
-    <div class="about__top">
-      <div>
-        <p class="label rv" id="about-label"><span>02</span>Quiénes somos</p>
-        <p class="statement" id="statement">En Brianna Design &amp; Construction no solo <mark>transformamos espacios:</mark> creamos lugares que representan la <mark>visión</mark> de cada proyecto.</p>
-      </div>
-      <figure class="about__fig rv" style="--d:.15s">
-        <div class="about__frame"><img data-par="0.12" src="img/oficina-puerta.jpg" width="1000" height="1331" loading="lazy" decoding="async" alt="Puerta de vidrio de la oficina con los logotipos de los departamentos de Brianna"></div>
-        <figcaption>Obras, comunidades y jardines: <b>una sola puerta.</b></figcaption>
-      </figure>
-    </div>
-
-    <div class="values">
-      <article class="value rv">
-        <div class="cota" aria-hidden="true"></div>
-        <h3>Calidad</h3>
-        <p>Diseño y construcción van de la mano: cada elección de material está pensada para el uso real del espacio.</p>
-      </article>
-      <article class="value rv" style="--d:.12s">
-        <div class="cota" aria-hidden="true"></div>
-        <h3>Seriedad</h3>
-        <p>Te contamos qué vamos a hacer y cómo, y te enseñamos el avance de la obra paso a paso.</p>
-      </article>
-      <article class="value rv" style="--d:.24s">
-        <div class="cota" aria-hidden="true"></div>
-        <h3>Buenos acabados</h3>
-        <p>Lo que se ve cuando termina la obra es lo que más cuidamos: juntas, remates, luz y detalles.</p>
-      </article>
+<section class="split split--txt" id="nosotros" aria-label="Quiénes somos">
+  <div class="split__img"><img src="img/oficina-lamas-900.jpg" srcset="img/oficina-lamas-900.jpg 900w, img/oficina-lamas-1600.jpg 1600w" sizes="(min-width: 900px) 50vw, 100vw" width="900" height="1200" style="object-position:50% 36%" loading="lazy" decoding="async" alt="Pared de lamas de madera entre dos muros verdes con flores, en nuestra oficina"></div>
+  <div class="split__txt">
+    <div class="rv">
+      <p>En Brianna Design &amp; Construction no solo transformamos espacios: creamos lugares que representan la visión de cada proyecto.</p>
+      <p>Calidad, seriedad y buenos acabados.</p>
     </div>
   </div>
 </section>
 
 <!-- ============ ANTES Y DESPUÉS ============ -->
-<section class="ba" id="antes-despues" aria-labelledby="ba-title">
-  <div class="wrap ba__grid">
-    <div class="ba__cmp rv">
-      <figure class="fuse" style="--ar:3/4" tabindex="0" role="slider" aria-label="Comparar antes y después: oficina de Brianna" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal">
-        <img class="fuse__img" src="img/oficina-antes-800.jpg" srcset="img/oficina-antes-800.jpg 800w, img/oficina-antes-1400.jpg 1400w" sizes="(min-width: 960px) 46vw, 100vw" width="800" height="1067" loading="lazy" decoding="async" draggable="false" alt="">
-        <img class="fuse__img fuse__after" src="img/oficina-despues-800.jpg" srcset="img/oficina-despues-800.jpg 800w, img/oficina-despues-1400.jpg 1400w" sizes="(min-width: 960px) 46vw, 100vw" width="800" height="1067" loading="lazy" decoding="async" draggable="false" alt="">
-        <div class="fuse__seam" aria-hidden="true"><i></i><i></i><i></i></div>
-        <span class="fuse__tag fuse__tag--a" aria-hidden="true">Antes</span>
-        <span class="fuse__tag fuse__tag--d" aria-hidden="true">Después</span>
-      </figure>
-    </div>
-
-    <header class="ba__head">
-      <p class="label label--light rv"><span>03</span>Antes y después</p>
-      <h2 class="h2 rv" id="ba-title">De un local sin identidad a <span class="tone">nuestra oficina.</span></h2>
-      <p class="hint rv">Pasa el dedo o el cursor por encima de la foto.</p>
-    </header>
-
-    <div class="ba__body">
-      <p class="ba__lead rv">Un antiguo local comercial convertido en un espacio funcional y pensado para el día a día. Cada detalle, cada acabado y cada elección fueron parte de un proceso en el que diseño y construcción van de la mano.</p>
-      <ul class="spec-list rv">
-        <li><span>Tipo</span>Reforma integral de local</li>
-        <li><span>Uso</span>Oficina y atención a clientes</li>
-        <li><span>Acabados</span>Lamas de madera, muro verde con flores, revestimiento efecto mármol y suelo de madera</li>
-        <li><span>Año</span>2026</li>
-      </ul>
-      <div class="ba__thumbs rv">
-        <button class="thumb" type="button" data-gallery="oficina" data-index="0" aria-label="Ver el vídeo de la oficina">
-          <video muted loop playsinline preload="none" poster="img/oficina-video-poster.jpg" data-autoplay aria-hidden="true"><source src="video/oficina.mp4" type="video/mp4"></video>
-          <span class="thumb__tag"><svg aria-hidden="true"><use href="#i-play"/></svg>Vídeo</span>
-        </button>
-        <button class="thumb" type="button" data-gallery="oficina" data-index="4" aria-label="Ver la fachada antes de la reforma">
-          <img src="img/oficina-fachada-antes.jpg" width="1000" height="1333" loading="lazy" decoding="async" alt="">
-          <span class="thumb__tag">Fachada antes</span>
-        </button>
-        <button class="thumb" type="button" data-gallery="oficina" data-index="5" aria-label="Ver la puerta de vidrio con los departamentos de Brianna">
-          <img src="img/oficina-puerta.jpg" width="1000" height="1331" loading="lazy" decoding="async" alt="">
-          <span class="thumb__tag">Detalle</span>
-        </button>
-      </div>
-      <a class="more rv" href="comunidades.html#antes-despues">Más antes y después, en Comunidades <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </div>
+<section class="split split--rev split--grey" id="antes-despues" aria-labelledby="ba-title">
+  <div class="split__img">
+        <figure class="fuse" style="--ar:1/1" tabindex="0" role="slider" aria-label="Comparar antes y después: oficina de Brianna" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal">
+          <img class="fuse__img" src="img/oficina-antes-800.jpg" srcset="img/oficina-antes-800.jpg 800w, img/oficina-antes-1400.jpg 1400w" sizes="(min-width: 900px) 50vw, 100vw" width="800" height="1067" loading="lazy" decoding="async" draggable="false" alt="">
+          <img class="fuse__img fuse__after" src="img/oficina-despues-800.jpg" srcset="img/oficina-despues-800.jpg 800w, img/oficina-despues-1400.jpg 1400w" sizes="(min-width: 900px) 50vw, 100vw" width="800" height="1067" loading="lazy" decoding="async" draggable="false" alt="">
+          <div class="fuse__seam" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span class="fuse__tag fuse__tag--a" aria-hidden="true">Antes</span>
+          <span class="fuse__tag fuse__tag--d" aria-hidden="true">Después</span>
+        </figure>
   </div>
-</section>
-
-<!-- ============ PROCESO ============ -->
-<section class="process" id="proceso" aria-labelledby="proc-title">
-  <div class="wrap">
-    <header class="sec-head">
-      <p class="label rv"><span>04</span>Cómo trabajamos</p>
-      <h2 class="h2 rv" id="proc-title">De la primera visita <span class="tone">a la entrega de llaves.</span></h2>
-    </header>
-    <div class="steps" id="steps">
-    <div class="steps__rail" aria-hidden="true"><i class="steps__fill"></i></div>
-    <ol class="steps__list">
-      <li class="step">
-        <span class="step__n">01</span>
-        <h3>Visita y diagnóstico</h3>
-        <p>Vemos el espacio, escuchamos lo que necesitas y detectamos lo que hay que resolver antes de empezar.</p>
-      </li>
-      <li class="step">
-        <span class="step__n">02</span>
-        <h3>Diseño y propuesta</h3>
-        <p>Te presentamos la idea, con renders cuando el proyecto lo pide, y un presupuesto claro.</p>
-      </li>
-      <li class="step">
-        <span class="step__n">03</span>
-        <h3>Obra</h3>
-        <p>Ejecutamos con nuestro equipo y te mostramos el avance paso a paso, sin sorpresas.</p>
-      </li>
-      <li class="step">
-        <span class="step__n">04</span>
-        <h3>Entrega</h3>
-        <p>Revisamos cada acabado contigo antes de dar la obra por terminada.</p>
-      </li>
-    </ol>
+  <div class="split__txt">
+    <div class="rv">
+      <p class="eye">Antes y después</p>
+      <h2 class="h2" id="ba-title">Nuestra oficina</h2>
+      <p>Un antiguo local comercial convertido en un espacio funcional y pensado para el día a día. Pasa el dedo o el cursor por la foto.</p>
+      <button class="btn" type="button" data-gallery="oficina" data-index="0"><span>Ver vídeo y fotos</span></button>
+      <p class="split__more"><a class="lnk" href="comunidades.html#antes-despues">Más antes y después</a></p>
     </div>
   </div>
 </section>
 
 <!-- ============ INSTAGRAM ============ -->
 <section class="insta" id="instagram" aria-labelledby="ig-title">
-  <div class="wrap">
-    <header class="insta__head">
-      <div>
-        <p class="label label--light rv"><span>05</span>Instagram</p>
-        <h2 class="h2 rv" id="ig-title">Cada obra, <span class="tone">contada paso a paso.</span></h2>
-      </div>
-      <a class="btn btn--ghost rv" href="https://www.instagram.com/_bdcconstruction/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg><span>@_bdcconstruction</span></a>
-    </header>
-    <ul class="igrid">
-      <li class="rv"><a href="https://www.instagram.com/p/DdGuQ0ujWlk/" target="_blank" rel="noopener"><img src="img/oficina-despues-800.jpg" width="800" height="1067" loading="lazy" decoding="async" alt="Publicación: antes y después de la oficina"><span class="igrid__cap">Antes y después · Oficina</span></a></li>
-      <li class="rv" style="--d:.06s"><a href="https://www.instagram.com/p/DcvUwQ9jagV/" target="_blank" rel="noopener"><img src="img/ig-comunidad.jpg" style="object-position:0 50%" width="820" height="557" loading="lazy" decoding="async" alt="Publicación: arreglos en comunidad de propietarios"><span class="igrid__cap">Arreglos en comunidad</span></a></li>
-      <li class="rv" style="--d:.12s"><a href="https://www.instagram.com/reel/Dbp2acvt4fh/" target="_blank" rel="noopener"><img src="img/cocina-poster.jpg" width="1206" height="636" loading="lazy" decoding="async" alt="Reel: diseño de cocina"><span class="igrid__play" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="igrid__cap">Cocina menta, negro y blanco</span></a></li>
-      <li class="rv" style="--d:.18s"><a href="https://www.instagram.com/reel/Da45LEBtU7H/" target="_blank" rel="noopener"><img src="img/ig-melianta.jpg" width="720" height="720" loading="lazy" decoding="async" alt="Reel: nuevas habitaciones Melianta"><span class="igrid__play" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="igrid__cap">Habitaciones Melianta</span></a></li>
-      <li class="rv"><a href="https://www.instagram.com/p/DaisCUsjIl2/" target="_blank" rel="noopener"><img src="img/melianta-dormitorio.jpg" width="671" height="446" loading="lazy" decoding="async" alt="Publicación: render de dormitorio Melianta"><span class="igrid__cap">Así serán las habitaciones</span></a></li>
-      <li class="rv" style="--d:.12s"><a href="https://www.instagram.com/p/DaVRnQEIg_z/" target="_blank" rel="noopener"><img src="img/mas-flassia.jpg" width="909" height="900" loading="lazy" decoding="async" alt="Publicación: comienza la remodelación de Mas Flassià"><span class="igrid__cap">Mas Flassià · Vidreres</span></a></li>
-      <li class="rv igrid__last" style="--d:.12s"><a class="igrid__more" href="https://www.instagram.com/_bdcconstruction/" target="_blank" rel="noopener">
-        <svg class="igrid__logo" aria-hidden="true"><use href="#i-logo"/></svg>
-        <span>Ver el perfil completo</span>
-        <svg class="igrid__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
-      </a></li>
+  <h2 class="h2 rv" id="ig-title">Síguenos en Instagram</h2>
+  <div class="strip" id="strip">
+    <ul>
+      <li><a href="https://www.instagram.com/p/DdGuQ0ujWlk/" target="_blank" rel="noopener" aria-label="Publicación: antes y después de la oficina" draggable="false"><img src="img/oficina-despues-800.jpg" srcset="img/oficina-despues-800.jpg 800w, img/oficina-despues-1400.jpg 1400w" sizes="300px" width="800" height="1067" style="object-position:50% 60%" alt="" draggable="false" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/p/DcvUwQ9jagV/" target="_blank" rel="noopener" aria-label="Publicación: arreglos en comunidad de propietarios" draggable="false"><img src="img/comunidad-cubierta.jpg" width="805" height="552" style="object-position:60% 50%" alt="" draggable="false" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/reel/Dbp2acvt4fh/" target="_blank" rel="noopener" aria-label="Reel: diseño de cocina" draggable="false"><img src="img/cocina-poster.jpg" width="1206" height="636" style="object-position:18% 50%" alt="" draggable="false" loading="lazy" decoding="async"><i class="strip__play"><svg aria-hidden="true"><use href="#i-play"/></svg></i></a></li>
+      <li><a href="https://www.instagram.com/p/DaVRnQEIg_z/" target="_blank" rel="noopener" aria-label="Publicación: comienza la remodelación de Mas Flassià" draggable="false"><img src="img/mas-flassia.jpg" width="909" height="900" style="object-position:60% 50%" alt="" draggable="false" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/p/DaisCUsjIl2/" target="_blank" rel="noopener" aria-label="Publicación: render de dormitorio Melianta" draggable="false"><img src="img/melianta-dormitorio.jpg" width="671" height="446" style="object-position:50% 50%" alt="" draggable="false" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/reel/Da45LEBtU7H/" target="_blank" rel="noopener" aria-label="Reel: nuevas habitaciones Melianta" draggable="false"><img src="img/melianta-salon.jpg" width="675" height="452" style="object-position:50% 50%" alt="" draggable="false" loading="lazy" decoding="async"><i class="strip__play"><svg aria-hidden="true"><use href="#i-play"/></svg></i></a></li>
     </ul>
+  </div>
+  <a class="btn btn--line rv" href="https://www.instagram.com/_bdcconstruction/" target="_blank" rel="noopener"><span>@_bdcconstruction</span></a>
+</section>
+
+<!-- ============ CÓMO TRABAJAMOS ============ -->
+<section class="sec sec--grey" id="proceso" aria-labelledby="proc-title">
+  <div class="narrow">
+    <header class="head">
+      <p class="eye rv">¿Necesitas ayuda?</p>
+      <h2 class="h2 rv" id="proc-title">Cómo trabajamos</h2>
+    </header>
+    <div class="accs rv">
+      <h3 class="accs__t">Proceso</h3>
+        <details class="acc">
+          <summary>1. Visita y diagnóstico<i class="acc__i" aria-hidden="true"></i></summary>
+          <div class="acc__b"><p>Vemos el espacio, escuchamos lo que necesitas y detectamos lo que hay que resolver antes de empezar.</p></div>
+        </details>
+        <details class="acc">
+          <summary>2. Diseño y propuesta<i class="acc__i" aria-hidden="true"></i></summary>
+          <div class="acc__b"><p>Te presentamos la idea, con renders cuando el proyecto lo pide, y un presupuesto claro.</p></div>
+        </details>
+        <details class="acc">
+          <summary>3. Obra<i class="acc__i" aria-hidden="true"></i></summary>
+          <div class="acc__b"><p>Ejecutamos con nuestro equipo y te mostramos el avance paso a paso, sin sorpresas.</p></div>
+        </details>
+        <details class="acc">
+          <summary>4. Entrega<i class="acc__i" aria-hidden="true"></i></summary>
+          <div class="acc__b"><p>Revisamos cada acabado contigo antes de dar la obra por terminada.</p></div>
+        </details>
+    </div>
+    <div class="accs rv">
+      <h3 class="accs__t">Preguntas frecuentes</h3>
+        <details class="acc">
+          <summary>¿Puedo ver el resultado antes de empezar?<i class="acc__i" aria-hidden="true"></i></summary>
+          <div class="acc__b"><p>Sí. Preparamos renders cuando el proyecto lo pide, como en la cocina o en las habitaciones Melianta que puedes ver en <a href="construction.html#trabajos">Brianna Construction</a>.</p></div>
+        </details>
+        <details class="acc">
+          <summary>¿Trabajáis con comunidades de propietarios?<i class="acc__i" aria-hidden="true"></i></summary>
+          <div class="acc__b"><p>Sí, con un departamento propio: <a href="comunidades.html">Brianna Comunidades</a>. Se ocupa del mantenimiento, las reformas, la electricidad y la fontanería del edificio.</p></div>
+        </details>
+        <details class="acc">
+          <summary>¿En qué zonas trabajáis?<i class="acc__i" aria-hidden="true"></i></summary>
+          <div class="acc__b"><p>En Lloret de Mar y la provincia de Girona. También hemos hecho trabajos en Barcelona.</p></div>
+        </details>
+        <details class="acc">
+          <summary>¿Cómo pido presupuesto?<i class="acc__i" aria-hidden="true"></i></summary>
+          <div class="acc__b"><p>Rellena la <a href="#contacto">ficha de contacto</a> o escríbenos por Instagram y cuéntanos qué quieres hacer.</p></div>
+        </details>
+    </div>
   </div>
 </section>
 
 <!-- ============ CONTACTO ============ -->
-<section class="contact" id="contacto" aria-labelledby="ct-title">
-  <div class="wrap contact__grid">
-    <div class="contact__copy">
-      <p class="label rv"><span>06</span>Contacto</p>
-      <h2 class="h2 rv" id="ct-title">¿Tienes un espacio que necesita <span class="tone">una transformación?</span></h2>
-      <p class="contact__lead rv">Cuéntanos qué quieres hacer y te respondemos por mensaje directo en Instagram. Rellena la ficha: la copiamos por ti y solo tendrás que pegarla en el chat.</p>
-      <ul class="contact__list rv">
-        <li><span>Instagram</span><a href="https://www.instagram.com/_bdcconstruction/" target="_blank" rel="noopener">@_bdcconstruction</a></li>
-        <li><span>Zona</span>Lloret de Mar · Girona</li>
-        <li><span>Empresa</span>Brianna Design and Construction, S.L.</li>
-      </ul>
-    </div>
-
+<section class="sec" id="contacto" aria-labelledby="ct-title">
+  <div class="narrow">
+    <header class="head">
+      <p class="eye rv">Contacto</p>
+      <h2 class="h2 rv" id="ct-title">Pide tu presupuesto</h2>
+    </header>
+    <p class="lead rv">Cuéntanos qué quieres hacer y te respondemos por mensaje directo en Instagram. Rellena la ficha: la copiamos por ti y solo tendrás que pegarla en el chat.</p>
     <form class="brief rv" id="brief" novalidate>
-      <fieldset class="brief__types">
+      <fieldset>
         <legend>¿Qué necesitas?</legend>
         <div class="chips">
           <label class="chip"><input type="checkbox" name="tipo" value="Reforma integral"><span>Reforma integral</span></label>
@@ -364,8 +288,8 @@ addEventListener('pagereveal', function (e) {
         <div class="field"><input id="f-name" name="nombre" type="text" placeholder=" " autocomplete="name"><label for="f-name">Nombre</label></div>
         <div class="field"><input id="f-place" name="lugar" type="text" placeholder=" " autocomplete="address-level2"><label for="f-place">Población</label></div>
       </div>
-      <div class="field field--area"><textarea id="f-msg" name="mensaje" rows="4" placeholder=" "></textarea><label for="f-msg">Cuéntanos el proyecto</label></div>
-      <button class="btn btn--navy btn--block" type="submit"><svg aria-hidden="true"><use href="#i-ig"/></svg><span>Enviar por Instagram</span></button>
+      <div class="field"><textarea id="f-msg" name="mensaje" rows="4" placeholder=" "></textarea><label for="f-msg">Cuéntanos el proyecto</label></div>
+      <button class="btn btn--full" type="submit"><span>Enviar por Instagram</span></button>
       <p class="brief__note">Se abre nuestro chat de Instagram y tu mensaje queda copiado: solo tienes que pegarlo y enviarlo.</p>
     </form>
   </div>
@@ -375,34 +299,28 @@ addEventListener('pagereveal', function (e) {
 
 <!-- ============ PIE ============ -->
 <footer class="foot">
-  <div class="wrap">
-    <p class="foot__big" aria-hidden="true">BDC<span>.SL</span></p>
-    <div class="foot__row">
-      <a href="#top" class="brand brand--foot" aria-label="Ir al inicio">
-        <svg class="brand__mark" aria-hidden="true"><use href="#i-logo"/></svg>
-        <span class="brand__txt"><b>BDC<i>.SL</i></b><small>Design &amp; Construction</small></span>
-      </a>
-      <nav class="foot__nav" aria-label="Pie de página">
-        <a href="construction.html">Construction</a>
-        <a href="comunidades.html">Comunidades</a>
-        <a href="jardines.html">Jardines</a>
-        <a href="#antes-despues">Antes y después</a>
-        <a href="#proceso">Proceso</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
-      <a class="foot__ig" href="https://www.instagram.com/_bdcconstruction/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>@_bdcconstruction</a>
+  <a class="foot__logo" href="#top" aria-label="Ir al inicio"><svg aria-hidden="true"><use href="#i-logo"/></svg><span>BDC.SL</span></a>
+  <div class="foot__grid">
+    <div class="foot__msg">
+      <a class="chat" href="https://ig.me/m/_bdcconstruction" target="_blank" rel="noopener"><span>Escríbenos por Instagram</span><b>Abrir chat</b></a>
     </div>
-    <p class="foot__legal"><span>© 2026 Brianna Design and Construction, S.L.</span><span>NIF B25979881</span><span>Lloret de Mar · Girona</span></p>
+    <div class="foot__col">
+      <h2>Departamentos</h2>
+      <ul><li><a href="construction.html">Brianna Construction</a></li><li><a href="comunidades.html">Brianna Comunidades</a></li><li><a href="jardines.html">Brianna Jardines</a></li></ul>
+    </div>
+    <div class="foot__col">
+      <h2>Síguenos</h2>
+      <ul><li><a href="https://www.instagram.com/_bdcconstruction/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a></li><li><a href="#proceso">Cómo trabajamos</a></li><li><a href="#contacto">Pedir presupuesto</a></li></ul>
+    </div>
   </div>
+  <p class="foot__legal"><span>Lloret de Mar · Girona</span><span>© 2026 Brianna Design and Construction, S.L.</span><span>NIF B25979881</span></p>
 </footer>
-
-<a class="fab" id="fab" href="https://ig.me/m/_bdcconstruction" target="_blank" rel="noopener" aria-label="Escríbenos por Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg><span>Escríbenos</span></a>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
   <div class="lb__bar">
     <p class="lb__title" id="lb-title"></p>
     <p class="lb__count" aria-live="polite"></p>
-    <button class="lb__close" type="button" aria-label="Cerrar galería"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <button class="lb__close ico" type="button" aria-label="Cerrar galería"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
   <div class="lb__track" id="lb-track"></div>
   <button class="lb__nav lb__nav--prev" type="button" aria-label="Foto anterior"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
@@ -411,6 +329,6 @@ addEventListener('pagereveal', function (e) {
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/main.js" defer></script>
+<script src="js/main.js?v=3" defer></script>
 </body>
 </html>

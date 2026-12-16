@@ -11,7 +11,7 @@
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const hasIO = 'IntersectionObserver' in window;
 
-  /* ---------- Entrada del hero (espera a la fuente, máx. 700 ms) ---------- */
+  /* ---------- Entrada del primer texto (espera a la fuente, máx. 700 ms) ---------- */
   const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
   Promise.race([fontsReady, new Promise(r => setTimeout(r, 700))]).then(() => {
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('ready')));
@@ -22,149 +22,53 @@
     for (const e of entries) {
       if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); }
     }
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }) : null;
+  }, { rootMargin: '0px 0px -3% 0px', threshold: 0.01 }) : null;
   $$('.rv').forEach(el => (revealIO ? revealIO.observe(el) : el.classList.add('in')));
-
-  /* ---------- Frase que se "rellena" palabra a palabra ---------- */
-  const statement = $('#statement');
-  let words = [];
-  if (statement) {
-    const split = node => {
-      Array.from(node.childNodes).forEach(n => {
-        if (n.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(part => {
-            if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-            const s = document.createElement('span');
-            s.className = 'w';
-            s.textContent = part;
-            frag.appendChild(s);
-          });
-          n.replaceWith(frag);
-        } else if (n.nodeType === 1) split(n);
-      });
-    };
-    split(statement);
-    words = $$('.w', statement);
-    if (reduce) words.forEach(w => w.classList.add('on'));
-  }
 
   /* ---------- Cabecera + menú móvil ---------- */
   const hdr = $('#hdr');
   const burger = $('.burger');
   const menu = $('#menu');
+  const menuClose = $('.menu__close');
   let menuOpen = false;
-  const setMenu = open => {
+  const setMenu = (open, back) => {
+    if (open === menuOpen) return;
     menuOpen = open;
     root.classList.toggle('menu-open', open);
     root.classList.toggle('lock', open);
     burger.setAttribute('aria-expanded', String(open));
-    $('.burger__label', burger).textContent = open ? 'Cerrar' : 'Menú';
-    menu.setAttribute('aria-hidden', String(!open));
-    if (open) hdr.classList.remove('hdr--hide');
+    menu.inert = !open;
+    if (open) menuClose.focus({ preventScroll: true });
+    else if (back) burger.focus({ preventScroll: true });
   };
-  burger.addEventListener('click', () => setMenu(!menuOpen));
+  burger.addEventListener('click', () => setMenu(true));
+  menuClose.addEventListener('click', () => setMenu(false, true));
+  $('#veil').addEventListener('click', () => setMenu(false));
   $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
-  window.addEventListener('keydown', e => { if (e.key === 'Escape' && menuOpen) setMenu(false); });
+  window.addEventListener('keydown', e => { if (e.key === 'Escape' && menuOpen) setMenu(false, true); });
 
-  /* ---------- Medidas cacheadas (nunca se leen en el scroll) ---------- */
-  const hero = $('.hero, .dhero');
-  const slats = $$('.slat');
-  const speeds = [0.15, 0.06, 0.21, 0.1, 0.18, 0.04, 0.12];
-  const steps = $('#steps');
-  const stepsFill = $('.steps__fill');
-  const stepItems = $$('.step');
-  const fab = $('#fab');
-  const contact = $('#contacto');
+  /* ---------- Cabecera sólida y enlace activo (medidas cacheadas: nunca se leen en el scroll) ---------- */
+  const home = !!$('.hero');
   const navLinks = $$('.nav a');
   const sections = navLinks.map(a => (a.getAttribute('href')[0] === '#' ? $(a.getAttribute('href')) : null));
-  const pars = reduce ? [] : $$('[data-par]');
-  const m = { vh: 0, heroH: 0, desk: false, stepAt: [], secs: [], par: [] };
-  const docTop = el => el.getBoundingClientRect().top + window.scrollY;
+  const m = { vh: 0, secs: [] };
 
   function measure() {
     m.vh = window.innerHeight;
-    m.heroH = hero.offsetHeight;
-    m.desk = window.matchMedia('(min-width: 900px)').matches;
-    if (statement) { m.stTop = docTop(statement); m.stH = statement.offsetHeight; }
-    if (steps) {
-      m.spTop = docTop(steps);
-      m.spH = steps.offsetHeight;
-      m.stepAt = stepItems.map(s => (m.desk
-        ? s.offsetLeft / steps.clientWidth
-        : (s.offsetTop + 1) / Math.max(1, steps.clientHeight - 16)));
-    }
-    if (contact) m.ctTop = docTop(contact);
-    m.par = pars.map(el => {
-      const box = el.parentNode;
-      return { el, top: docTop(box), h: box.offsetHeight, k: Number(el.dataset.par) || 0.1 };
+    m.secs = sections.map(s => {
+      if (!s) return null;
+      const top = s.getBoundingClientRect().top + window.scrollY;
+      return { top, bottom: top + s.offsetHeight };
     });
-    m.secs = sections.map(s => (s ? { top: docTop(s), bottom: docTop(s) + s.offsetHeight } : null));
   }
 
-  /* ---------- Bucle de scroll ---------- */
   let ticking = false;
-  let lastY = window.scrollY;
-  let lastN = -1;
-  let lastP = -1;
   let lastAct = -2;
 
   function frame() {
     ticking = false;
     const y = window.scrollY;
-
-    // cabecera: se esconde al bajar, vuelve al subir
-    const dy = y - lastY;
-    if (!menuOpen && Math.abs(dy) > 6) {
-      hdr.classList.toggle('hdr--hide', dy > 0 && y > m.heroH * 0.55);
-      lastY = y;
-    }
-    hdr.classList.toggle('hdr--line', y > 8);
-
-    // lamas del hero: cada una a su velocidad
-    if (!reduce && y < m.heroH + 40) {
-      const k = m.desk ? 1 : 0.55;
-      for (let i = 0; i < slats.length; i++) {
-        slats[i].style.transform = 'translate3d(0,' + (-y * speeds[i] * k).toFixed(2) + 'px,0)';
-      }
-    }
-
-    // fotos con parallax suave dentro de su marco
-    for (let i = 0; i < m.par.length; i++) {
-      const it = m.par[i];
-      if (y + m.vh < it.top - 60 || y > it.top + it.h + 60) continue;
-      const d = (y + m.vh / 2) - (it.top + it.h / 2);
-      const lim = it.h * 0.11;
-      it.el.style.transform = 'translate3d(0,' + clamp(-d * it.k, -lim, lim).toFixed(2) + 'px,0)';
-    }
-
-    // frase palabra a palabra
-    if (words.length && !reduce) {
-      const p = clamp((y - (m.stTop - m.vh * 0.82)) / (m.stH + m.vh * 0.38), 0, 1);
-      const n = Math.round(p * words.length);
-      if (n !== lastN) {
-        for (let i = 0; i < words.length; i++) words[i].classList.toggle('on', i < n);
-        lastN = n;
-      }
-    }
-
-    // línea del proceso
-    if (steps) {
-      const start = m.spTop - m.vh * 0.8;
-      const end = m.spTop + m.spH - m.vh * 0.45;
-      const p = reduce ? 1 : clamp((y - start) / Math.max(1, end - start), 0, 1);
-      if (Math.abs(p - lastP) > 0.0005) {
-        stepsFill.style.setProperty('--p', p.toFixed(4));
-        for (let i = 0; i < stepItems.length; i++) stepItems[i].classList.toggle('on', p >= m.stepAt[i] - 0.002);
-        lastP = p;
-      }
-    }
-
-    // botón flotante: visible tras el hero y oculto en contacto
-    if (fab) fab.classList.toggle('show', y > m.heroH * 0.7 && y + m.vh < m.ctTop + 140);
-
-    // enlace activo del menú
+    if (home) hdr.classList.toggle('top--solid', y > 8);
     const mid = y + m.vh * 0.35;
     let act = -1;
     for (let i = 0; i < m.secs.length; i++) {
@@ -183,7 +87,7 @@
   let rRaf = 0;
   const remeasure = () => {
     cancelAnimationFrame(rRaf);
-    rRaf = requestAnimationFrame(() => { measure(); lastN = -1; lastP = -1; frame(); syncLB(); });
+    rRaf = requestAnimationFrame(() => { measure(); frame(); syncLB(); });
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', remeasure);
@@ -193,14 +97,15 @@
   measure();
   frame();
 
-  /* ---------- Plaquita → departamento ----------
+  /* ---------- Ficha → departamento ----------
      La foto que se toca pasa a llamarse igual que la de la página de destino:
      el navegador la hace crecer hasta su sitio. Si no lo admite, enlace normal. */
-  const ownFig = $('.dhero__media');
+  const ownFig = $('.pdp__media');
   let moved = null;
-  $$('[data-vt]').forEach(a => a.addEventListener('click', () => {
+  $$('[data-vt]').forEach(a => a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
     if (ownFig) ownFig.style.viewTransitionName = 'none';
-    moved = $('.plate__media, .other__media', a);
+    moved = $('.card__media', a.closest('.card'));
     moved.style.viewTransitionName = 'dep';
   }));
   window.addEventListener('pageshow', e => {
@@ -210,6 +115,65 @@
     moved = null;
     setMenu(false);
   });
+
+  /* ---------- Muestras: cambian la foto de la ficha con un fundido ---------- */
+  $$('.sws, .pdp__thumbs').forEach(group => {
+    const big = !group.classList.contains('sws');
+    const box = big ? ownFig : $('.card__media', group.closest('.card'));
+    const cap = $('.cap', box);
+    const btns = $$('.sw', group);
+    let turn = 0;
+    btns.forEach(b => b.addEventListener('click', () => {
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      const mine = ++turn;
+      const first = $('img', box);
+      const next = document.createElement('img');
+      next.sizes = first.sizes;
+      next.alt = big ? b.dataset.alt : '';
+      next.style.objectPosition = b.dataset.pos;
+      next.style.opacity = '0';
+      if (b.dataset.srcset) next.srcset = b.dataset.srcset;
+      next.src = b.dataset.src;
+      const put = () => {
+        if (mine !== turn) return;
+        const old = $$('img', box);
+        box.insertBefore(next, cap);
+        void next.offsetWidth;
+        next.style.opacity = '';
+        cap.textContent = b.dataset.cap;
+        setTimeout(() => old.forEach(o => o.remove()), reduce ? 0 : 520);
+      };
+      (next.decode ? next.decode() : Promise.resolve()).then(put, put);
+    }));
+  });
+
+  /* ---------- Tira de Instagram: scroll nativo y, con ratón, también se arrastra ---------- */
+  const strip = $('#strip');
+  if (strip) {
+    const center = () => { strip.scrollLeft = (strip.scrollWidth - strip.clientWidth) / 2; };
+    center();
+    window.addEventListener('load', center, { once: true });
+    let down = false;
+    let dragged = false;
+    let x0 = 0;
+    let left0 = 0;
+    strip.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button) return;
+      down = true; dragged = false; x0 = e.clientX; left0 = strip.scrollLeft;
+    });
+    window.addEventListener('pointermove', e => {
+      if (!down) return;
+      const d = e.clientX - x0;
+      if (!dragged && Math.abs(d) < 5) return;
+      dragged = true;
+      strip.classList.add('drag');
+      strip.scrollLeft = left0 - d;
+    });
+    window.addEventListener('pointerup', () => { down = false; strip.classList.remove('drag'); });
+    strip.addEventListener('dragstart', e => e.preventDefault());
+    strip.addEventListener('click', e => { if (dragged) { e.preventDefault(); dragged = false; } }, true);
+  }
 
   /* ---------- Antes / después difuminado ----------
      Sigue al cursor o al dedo con un poco de inercia. El recorrido pasa
@@ -348,6 +312,10 @@
         ['img/jardin-muro-flores.jpg', 'Hojas, helechos y flores de cerca.'],
         ['img/oficina-lamas-1600.jpg', 'Dos paños verdes a los lados de la pared de lamas.']
       ]
+    },
+    cocina: {
+      t: 'Diseño de cocina',
+      i: [['video/cocina.mp4', 'Render en vídeo: cocina en L con tres acabados, verde menta, negro y blanco.', 'img/cocina-poster.jpg']]
     },
     melianta: {
       t: 'Habitaciones Melianta',
