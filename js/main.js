@@ -295,10 +295,11 @@
     comunidad: {
       t: 'Comunidad de propietarios · Barcelona',
       i: [
-        ['img/comunidad-lavadero.jpg', 'Baño y lavadero comunitario, totalmente terminado.'],
+        ['img/comunidad-lavadero2-1400.jpg', 'Baño y lavadero comunitario, totalmente terminado.'],
         ['img/comunidad-cubierta.jpg', 'Sustitución de la cubierta del trastero y remate del muro.'],
         ['img/comunidad-bano.jpg', 'Falso techo liso con focos empotrados y alicatado completo.'],
-        ['img/comunidad-lucernario.jpg', 'Lucernario del portal limpio: vuelve la luz natural.']
+        ['img/comunidad-lucernario.jpg', 'Lucernario del portal limpio: vuelve la luz natural.'],
+        ['img/comunidad-replanteo-1400.jpg', 'Durante la obra: replanteo del lavadero con nivel láser.']
       ]
     },
     masia: {
@@ -316,6 +317,92 @@
     cocina: {
       t: 'Diseño de cocina',
       i: [['video/cocina.mp4', 'Render en vídeo: cocina en L con tres acabados, verde menta, negro y blanco.', 'img/cocina-poster.jpg']]
+    },
+    vivienda: {
+      t: 'Vivienda en construcción',
+      i: [
+        ['img/c-vivienda-1400.jpg', 'Muros de ladrillo, porche y andamio perimetral.'],
+        ['img/c-vivienda2-1400.jpg', 'La cubierta de teja, ya colocada.'],
+        ['img/c-vivienda3-1400.jpg', 'Puertas y ventanas recercadas en piedra.']
+      ]
+    },
+    estructura: {
+      t: 'Estructura de hormigón',
+      i: [
+        ['img/c-estructura-1400.jpg', 'Atando la ferralla de las vigas sobre el encofrado.'],
+        ['img/c-estructura2-1400.jpg', 'Pilares y vigas, con el encofrado y los puntales todavía puestos.'],
+        ['img/c-ferralla-1400.jpg', 'Armado de ferralla antes del hormigonado.'],
+        ['img/c-encofrado-1400.jpg', 'Encofrado de madera sobre los pilares.']
+      ]
+    },
+    piedra: {
+      t: 'Recercados de piedra',
+      i: [
+        ['img/c-piedra-1400.jpg', 'Ventana recercada con sillares de piedra.'],
+        ['img/c-piedra3-1400.jpg', 'El recercado, apuntalado mientras fragua.'],
+        ['img/c-piedra2-1400.jpg', 'Esquina de ladrillo con sillares.'],
+        ['img/c-piedra4-1400.jpg', 'Puerta y ventana recercadas en piedra.']
+      ]
+    },
+    cubierta: {
+      t: 'Cubierta de teja',
+      i: [
+        ['img/c-cubierta-1400.jpg', 'Alero de teja árabe.'],
+        ['img/c-cubierta2-1400.jpg', 'Hastial de ladrillo con la cubierta terminada.']
+      ]
+    },
+    escalera: {
+      t: 'Jardín de entrada',
+      i: [
+        ['img/j-escalera-obra-1400.jpg', 'Antes: la entrada en obra, con tierra y plantas por colocar.'],
+        ['img/j-escalera-1400.jpg', 'Después: parterre con palmeras, flores y césped nuevo.'],
+        ['img/j-escalera2-1400.jpg', 'Después: el mismo jardín, desde el otro lado.']
+      ]
+    },
+    parterre: {
+      t: 'Parterre con palmeras',
+      i: [
+        ['img/j-recien-1400.jpg', 'Recién plantado, antes de colocar el césped.'],
+        ['img/j-parterre-1400.jpg', 'Con el césped puesto y las flores ya crecidas.'],
+        ['img/j-flores-1400.jpg', 'Flor de temporada a lo largo de todo el borde.']
+      ]
+    },
+    rocalla: {
+      t: 'Rocalla de grava blanca',
+      i: [
+        ['img/j-rocalla-1400.jpg', 'Grava blanca, cycas, ánfora y piedra natural.'],
+        ['img/j-rocalla2-1400.jpg', 'Palmeras y cycas frente al garaje, junto al olivo.']
+      ]
+    },
+    villa: {
+      t: 'Villa con piscina · Jardín nuevo',
+      i: [
+        ['img/j-villa-antes-1400.jpg', 'Antes: terreno de arena junto a la terraza.'],
+        ['img/j-villa-obra-1400.jpg', 'Durante: preparando el terreno junto a la piscina.'],
+        ['img/j-villa2-1400.jpg', 'Después: césped nuevo junto a la piscina.'],
+        ['img/j-villa-1400.jpg', 'Después: la villa con su jardín.']
+      ]
+    },
+    cesped: {
+      t: 'Césped en tepes',
+      i: [
+        ['img/j-tepes-1400.jpg', 'Tepes recién extendidos.'],
+        ['img/j-cesped-1400.jpg', 'El césped colocado en todo el jardín.']
+      ]
+    },
+    alcorque: {
+      t: 'Grava y piedra natural',
+      i: [
+        ['img/j-alcorque-obra-1400.jpg', 'Borde de piedra natural y tierra preparada.'],
+        ['img/j-alcorque-1400.jpg', 'Alcorque de grava blanca bordeado de piedra.'],
+        ['img/j-alcorque2-1400.jpg', 'Grava y piedra junto a la casa.']
+      ]
+    },
+    privado: {
+      t: 'Jardín privado',
+      i: [
+        ['img/j-privado-1400.jpg', 'Césped, setos y borde de piedra.']
+      ]
     },
     melianta: {
       t: 'Habitaciones Melianta',

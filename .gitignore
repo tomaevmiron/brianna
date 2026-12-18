@@ -1,3 +1,5 @@
 .claude/
 # documentos internos que no son de la web
 /*.pdf
+/informe-instagram/
+/fotos/

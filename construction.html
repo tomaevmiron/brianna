@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&amp;family=Jost:wght@400;500&amp;display=swap">
-<link rel="preload" as="image" href="img/portada-construction-800.jpg" imagesrcset="img/portada-construction-800.jpg 800w, img/portada-construction-1152.jpg 1152w" imagesizes="(min-width: 900px) 48vw, 100vw" fetchpriority="high">
+<link rel="preload" as="image" href="img/c-estructura-800.jpg" imagesrcset="img/c-estructura-800.jpg 600w, img/c-estructura-1400.jpg 1050w" imagesizes="(min-width: 900px) 48vw, 100vw" fetchpriority="high">
 <link rel="stylesheet" href="css/style.css?v=3">
 <script>
 document.documentElement.classList.add('js');
@@ -90,13 +90,13 @@ addEventListener('pagereveal', function (e) {
 <!-- ============ PRESENTACIÓN ============ -->
 <section class="pdp" id="top" aria-labelledby="dep-h1">
   <div class="pdp__gal">
-    <figure class="pdp__media"><img src="img/portada-construction-800.jpg" srcset="img/portada-construction-800.jpg 800w, img/portada-construction-1152.jpg 1152w" sizes="(min-width: 900px) 48vw, 100vw" width="800" height="600" style="object-position:47% 60%" alt="Interior de una casa en plena reforma, con una mesa de planos, un casco y vistas al mar entre pinos" fetchpriority="high"><figcaption class="cap">Imagen orientativa</figcaption></figure>
+    <figure class="pdp__media"><img src="img/c-estructura-800.jpg" srcset="img/c-estructura-800.jpg 600w, img/c-estructura-1400.jpg 1050w" sizes="(min-width: 900px) 48vw, 100vw" width="600" height="800" style="object-position:50% 50%" alt="Operario atando la ferralla de las vigas sobre el encofrado de madera" fetchpriority="high"><figcaption class="cap">Estructura de hormigón, en obra</figcaption></figure>
     <div class="pdp__thumbs" role="group" aria-label="Fotos">
-            <button type="button" class="sw" aria-pressed="true" aria-label="Portada" data-src="img/portada-construction-800.jpg" data-srcset="img/portada-construction-800.jpg 800w, img/portada-construction-1152.jpg 1152w" data-pos="47% 60%" data-alt="Interior de una casa en plena reforma, con una mesa de planos, un casco y vistas al mar entre pinos" data-cap="Imagen orientativa"><img src="img/mini/p-con.jpg" width="72" height="72" alt="" loading="lazy" decoding="async"></button>
+            <button type="button" class="sw" aria-pressed="true" aria-label="Portada" data-src="img/c-estructura-800.jpg" data-srcset="img/c-estructura-800.jpg 600w, img/c-estructura-1400.jpg 1050w" data-pos="50% 50%" data-alt="Operario atando la ferralla de las vigas sobre el encofrado de madera" data-cap="Estructura de hormigón, en obra"><img src="img/mini/c-estructura.jpg" width="72" height="72" alt="" loading="lazy" decoding="async"></button>
+            <button type="button" class="sw" aria-pressed="false" aria-label="Recercado de piedra en ventana" data-src="img/c-piedra-800.jpg" data-srcset="img/c-piedra-800.jpg 600w, img/c-piedra-1400.jpg 1050w" data-pos="50% 50%" data-alt="Ventana recercada con sillares de piedra en un muro de ladrillo" data-cap="Recercado de piedra en ventana"><img src="img/mini/c-piedra.jpg" width="72" height="72" alt="" loading="lazy" decoding="async"></button>
+            <button type="button" class="sw" aria-pressed="false" aria-label="Vivienda en construcción" data-src="img/c-vivienda-800.jpg" data-srcset="img/c-vivienda-800.jpg 800w, img/c-vivienda-1400.jpg 1400w" data-pos="50% 50%" data-alt="Vivienda en construcción con muros de ladrillo, porche y andamio perimetral" data-cap="Vivienda en construcción"><img src="img/mini/c-vivienda.jpg" width="72" height="72" alt="" loading="lazy" decoding="async"></button>
             <button type="button" class="sw" aria-pressed="false" aria-label="Oficina Brianna" data-src="img/oficina-despues-800.jpg" data-srcset="img/oficina-despues-800.jpg 800w, img/oficina-despues-1400.jpg 1400w" data-pos="50% 60%" data-alt="Oficina de Brianna terminada, con pared de lamas, muro verde y suelo de madera" data-cap="Oficina Brianna"><img src="img/mini/oficina.jpg" width="72" height="72" alt="" loading="lazy" decoding="async"></button>
             <button type="button" class="sw" aria-pressed="false" aria-label="Mas Flassià, Vidreres" data-src="img/mas-flassia.jpg" data-pos="60% 50%" data-alt="Fachada de piedra de la masía Mas Flassià" data-cap="Mas Flassià, Vidreres"><img src="img/mini/masia.jpg" width="72" height="72" alt="" loading="lazy" decoding="async"></button>
-            <button type="button" class="sw" aria-pressed="false" aria-label="Habitaciones Melianta (render)" data-src="img/melianta-dormitorio.jpg" data-pos="50% 50%" data-alt="Render de un dormitorio con armario empotrado claro" data-cap="Habitaciones Melianta (render)"><img src="img/mini/dormitorio.jpg" width="72" height="72" alt="" loading="lazy" decoding="async"></button>
-            <button type="button" class="sw" aria-pressed="false" aria-label="Diseño de cocina (render)" data-src="img/cocina-poster.jpg" data-pos="18% 50%" data-alt="Render de una cocina blanca en L" data-cap="Diseño de cocina (render)"><img src="img/mini/cocina.jpg" width="72" height="72" alt="" loading="lazy" decoding="async"></button>
           </div>
   </div>
   <div class="pdp__info">
@@ -156,6 +156,34 @@ addEventListener('pagereveal', function (e) {
     </header>
     <div class="cards cards--4">
       <article class="card rv" style="--d:0.00s">
+        <button class="card__media" type="button" data-gallery="vivienda" data-index="0" aria-label="Ver 3 fotos de la vivienda en construcción"><img src="img/c-vivienda-800.jpg" srcset="img/c-vivienda-800.jpg 800w, img/c-vivienda-1400.jpg 1400w" sizes="(min-width: 900px) 23vw, 46vw" width="800" height="600" style="object-position:50% 50%" alt="" loading="lazy" decoding="async"></button>
+        <div class="card__body">
+          <h3 class="card__name">Vivienda en construcción</h3>
+          <p class="card__line">Ladrillo y teja · En obra</p>
+        </div>
+      </article>
+      <article class="card rv" style="--d:0.07s">
+        <button class="card__media" type="button" data-gallery="estructura" data-index="1" aria-label="Ver 4 fotos de la estructura de hormigón"><img src="img/c-estructura2-800.jpg" srcset="img/c-estructura2-800.jpg 600w, img/c-estructura2-1400.jpg 1050w" sizes="(min-width: 900px) 23vw, 46vw" width="600" height="800" style="object-position:50% 50%" alt="" loading="lazy" decoding="async"></button>
+        <div class="card__body">
+          <h3 class="card__name">Estructura de hormigón</h3>
+          <p class="card__line">Pilares y vigas · En obra</p>
+        </div>
+      </article>
+      <article class="card rv" style="--d:0.14s">
+        <button class="card__media" type="button" data-gallery="piedra" data-index="0" aria-label="Ver 4 fotos de los recercados de piedra"><img src="img/c-piedra-800.jpg" srcset="img/c-piedra-800.jpg 600w, img/c-piedra-1400.jpg 1050w" sizes="(min-width: 900px) 23vw, 46vw" width="600" height="800" style="object-position:50% 50%" alt="" loading="lazy" decoding="async"></button>
+        <div class="card__body">
+          <h3 class="card__name">Recercados de piedra</h3>
+          <p class="card__line">Sillares en fachada</p>
+        </div>
+      </article>
+      <article class="card rv" style="--d:0.21s">
+        <button class="card__media" type="button" data-gallery="cubierta" data-index="0" aria-label="Ver 2 fotos de la cubierta de teja"><img src="img/c-cubierta-800.jpg" srcset="img/c-cubierta-800.jpg 800w, img/c-cubierta-1400.jpg 1400w" sizes="(min-width: 900px) 23vw, 46vw" width="800" height="600" style="object-position:20% 50%" alt="" loading="lazy" decoding="async"></button>
+        <div class="card__body">
+          <h3 class="card__name">Cubierta de teja</h3>
+          <p class="card__line">Teja árabe · En obra</p>
+        </div>
+      </article>
+      <article class="card rv" style="--d:0.00s">
         <button class="card__media" type="button" data-gallery="oficina" data-index="1" aria-label="Ver fotos y vídeo de la oficina Brianna"><img src="img/oficina-lamas-900.jpg" srcset="img/oficina-lamas-900.jpg 900w, img/oficina-lamas-1600.jpg 1600w" sizes="(min-width: 900px) 23vw, 46vw" width="900" height="1200" style="object-position:50% 50%" alt="" loading="lazy" decoding="async"></button>
         <div class="card__body">
           <h3 class="card__name">Oficina Brianna</h3>
@@ -203,7 +231,7 @@ addEventListener('pagereveal', function (e) {
         </div>
       </article>
       <article class="card rv" data-dep="jardines" style="--d:0.08s">
-        <a class="card__media" data-vt href="jardines.html" tabindex="-1" aria-hidden="true"><img src="img/portada-jardines-800.jpg" srcset="img/portada-jardines-800.jpg 800w, img/portada-jardines-1152.jpg 1152w" sizes="(min-width: 900px) 24vw, 46vw" width="800" height="600" style="object-position:43% 50%" alt="" loading="lazy" decoding="async"><span class="cap"></span></a>
+        <a class="card__media" data-vt href="jardines.html" tabindex="-1" aria-hidden="true"><img src="img/j-flores-800.jpg" srcset="img/j-flores-800.jpg 800w, img/j-flores-1400.jpg 1400w" sizes="(min-width: 900px) 24vw, 46vw" width="800" height="600" style="object-position:30% 50%" alt="" loading="lazy" decoding="async"><span class="cap"></span></a>
         <div class="card__body">
           <h3 class="card__name"><a data-vt href="jardines.html">Brianna Jardines</a></h3>
           <p class="card__line">Jardines y exteriores</p>
@@ -277,6 +305,6 @@ addEventListener('pagereveal', function (e) {
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/main.js?v=3" defer></script>
+<script src="js/main.js?v=4" defer></script>
 </body>
 </html>
