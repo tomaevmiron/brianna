@@ -569,7 +569,7 @@
         msg ? 'Proyecto: ' + msg : '',
         nombre ? 'Mi nombre: ' + nombre : ''
       ].filter(Boolean).join('\n');
-      const url = 'https://ig.me/m/_bdcconstruction';
+      const url = 'https://ig.me/m/brianna.construction';
 
       copy(text).then(ok => toast(ok
         ? 'Mensaje copiado ✓ Pégalo en el chat de Instagram y envíalo.'
