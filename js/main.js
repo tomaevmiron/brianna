@@ -517,7 +517,7 @@
   });
   $$('[data-gallery]').forEach(b => b.addEventListener('click', () => openLB(b.dataset.gallery, Number(b.dataset.index || 0))));
 
-  /* ---------- Formulario → mensaje directo de Instagram ---------- */
+  /* ---------- Formulario → WhatsApp ---------- */
   const form = $('#brief');
   const DEP = { construction: 'Construction', comunidades: 'Comunidades', jardines: 'Jardines' }[document.body.dataset.dep];
   const toastEl = $('#toast');
@@ -528,26 +528,6 @@
     clearTimeout(toastT);
     toastT = setTimeout(() => toastEl.classList.remove('show'), ms || 4200);
   };
-  const legacyCopy = text => {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;pointer-events:none';
-    document.body.appendChild(ta);
-    ta.select();
-    ta.setSelectionRange(0, text.length);
-    let ok = false;
-    try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
-    ta.remove();
-    return ok;
-  };
-  const copy = text => {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text).then(() => true, () => legacyCopy(text));
-    }
-    return Promise.resolve(legacyCopy(text));
-  };
-
   if (form) {
     form.addEventListener('submit', e => {
       e.preventDefault();
@@ -569,15 +549,24 @@
         msg ? 'Proyecto: ' + msg : '',
         nombre ? 'Mi nombre: ' + nombre : ''
       ].filter(Boolean).join('\n');
-      const url = 'https://ig.me/m/brianna.construction';
+      const url = 'https://wa.me/34692900884?text=' + encodeURIComponent(text);
 
-      copy(text).then(ok => toast(ok
-        ? 'Mensaje copiado ✓ Pégalo en el chat de Instagram y envíalo.'
-        : 'Se abre Instagram: escríbenos allí tu mensaje.', 6500));
+      toast('Se abre WhatsApp con tu mensaje escrito: solo tienes que enviarlo.', 6500);
 
       const w = window.open(url, '_blank');
       if (w) { try { w.opener = null; } catch (_) { /* ok */ } }
       else setTimeout(() => { window.location.href = url; }, 900);
     });
+  }
+
+  /* ---------- Botón fijo de WhatsApp ---------- */
+  const waBtn = $('#wa');
+  if (waBtn && 'IntersectionObserver' in window) {
+    const near = new Set();
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => near[e.isIntersecting ? 'add' : 'delete'](e.target));
+      waBtn.classList.toggle('wa--off', near.size > 0);
+    }, { rootMargin: '0px 0px -72px 0px' });
+    [$('#contacto'), $('.foot')].forEach(el => el && io.observe(el));
   }
 })();
