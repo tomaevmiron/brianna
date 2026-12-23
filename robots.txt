@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tomaevmiron.github.io/brianna/sitemap.xml
