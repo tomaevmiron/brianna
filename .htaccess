@@ -1,0 +1,25 @@
+# Configuración del alojamiento (Hostinger). GitHub Pages la ignora.
+Options -Indexes
+
+# Nada de carpetas internas a la vista
+RedirectMatch 404 "/\.(git|hostinger|claude)(/|$|ignore)"
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Una sola dirección: con www lleva a la versión sin www (solo cuando ya hay certificado)
+RewriteCond %{HTTP_HOST} ^www\.briannaconstructions\.com$ [NC]
+RewriteCond %{HTTPS} =on
+RewriteRule ^ https://briannaconstructions.com%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+# Las páginas se comprueban siempre; el diseño y las fotos se guardan en el navegador
+<FilesMatch "\.(html|xml|txt)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+<FilesMatch "\.(css|js|webp|jpe?g|png|svg|woff2|mp4)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

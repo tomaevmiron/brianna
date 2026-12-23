@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tomaevmiron.github.io/brianna/sitemap.xml
+Sitemap: https://briannaconstructions.com/sitemap.xml
